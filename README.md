@@ -10,7 +10,7 @@ Parent-company site for Vacation Man LLC (Vacation Rentals, Northern Michigan). 
 | Pages | `src/app/*/page.tsx` |
 
 ## Logo
-Placeholder "Bear Cabin" emblem (original SVG). To swap in final art, replace `public/brand/logo.svg` and `src/app/icon.svg`, and export `public/brand/logo-512.png` (512×512) and `src/app/apple-icon.png` (180×180). `src/app/opengraph-image.png` / `twitter-image.png` (1200×630) are the share images.
+Placeholder "Bear Cabin" emblem (original SVG). To swap in final art, replace `public/brand/logo.svg` and `src/app/icon.svg`, and export `public/logo-512.png` (512×512) and `src/app/apple-icon.png` (180×180). `src/app/opengraph-image.png` / `twitter-image.png` (1200×630) are the share images.
 
 ## Forms → Supabase (project bkumzzxgwacrayjynqmv)
 - `/api/waitlist` → `vm_subscribers`; `/api/contact` → `vm_inquiries` (`kind` = `contact` or `list_property`).
