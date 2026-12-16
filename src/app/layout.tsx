@@ -27,6 +27,7 @@ export const metadata: Metadata = {
   authors: [{ name: site.legalName, url: site.url }],
   creator: site.legalName,
   publisher: site.legalName,
+  icons: { icon: [{ url: "/brand/logo.svg", type: "image/svg+xml" }] },
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   openGraph: { siteName: site.legalName, locale: "en_US", type: "website" },
   other: { "geo.region": "US-MI", "geo.placename": "Lake, Michigan", ICBM: `${site.geo.lat}, ${site.geo.lng}` },
