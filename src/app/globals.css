@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --night: #0c1d15;
+  --pine: #14301f;
+  --forest: #2f6a45;
+  --green-pale: #e2eadb;
+  --lake: #1f5f7a;
+  --lake-pale: #dcebf1;
+  --fog: #f7f4ee;
+  --fog-deep: #e4ddcf;
+  --paper: #ffffff;
+  --sand: #d9c8a3;
+  --cedar: #8b5e3c;
+  --lantern: #e8b35c;
+  --lantern-deep: #d99c3d;
+  --hibiscus: #b8262e;
+  --ink: #14251c;
+  --ink-soft: #46544b;
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-pine: var(--pine);
+  --color-forest: var(--forest);
+  --color-green-pale: var(--green-pale);
+  --color-lake: var(--lake);
+  --color-lake-pale: var(--lake-pale);
+  --color-fog: var(--fog);
+  --color-fog-deep: var(--fog-deep);
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --color-cedar: var(--cedar);
+  --color-lantern: var(--lantern);
+  --color-hibiscus: var(--hibiscus);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+}
+
+@layer base {
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--fog);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.2rem, 1.3rem + 3vw, 3.75rem); letter-spacing: -0.025em; }
+h2 { font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.5rem); }
+h3 { font-size: 1.3rem; line-height: 1.25; }
+p { text-wrap: pretty; }
+a { color: var(--lake); text-decoration: underline; text-underline-offset: 3px; }
+
+:focus-visible { outline: 2px solid var(--lantern-deep); outline-offset: 3px; border-radius: 2px; }
+
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .95rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: .975rem; line-height: 1;
+  text-decoration: none; transition: background-color 160ms ease, color 160ms ease;
+}
+.btn:disabled { opacity: .7; }
+.btn-lantern { background: var(--lantern); color: var(--night); }
+.btn-lantern:hover { background: var(--lantern-deep); }
+.btn-ghost { border: 1px solid currentColor; color: inherit; }
+.btn-ghost:hover { background: rgba(255,255,255,.08); }
+.eyebrow { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; }
