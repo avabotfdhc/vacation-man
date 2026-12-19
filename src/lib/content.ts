@@ -17,7 +17,7 @@ export const homeFaqs = [
   },
   {
     q: "Where is Lake, Michigan?",
-    a: "Lake is in Clare County, in the middle of Michigan's lower peninsula on M-115, about 30 minutes from Mt. Pleasant and 40 minutes from Houghton Lake. It is an easy halfway stop for trips up north.",
+    a: "Lake is in Clare County, in the middle of Michigan's lower peninsula, on M-115 between Clare and Cadillac. It is an easy halfway stop for trips up north.",
   },
   {
     q: "Will there be more Vacation Man rentals?",

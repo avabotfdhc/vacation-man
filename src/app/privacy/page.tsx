@@ -26,10 +26,22 @@ export default function Privacy() {
         </p>
         <p>We use Vercel Web Analytics, which counts visits without cookies and without identifying you.</p>
         <p>
-          To have your information removed, email{" "}
-          <a href={`mailto:${site.email}`} className="link-rule">
-            {site.email}
-          </a>
+          To have your information removed,{" "}
+          {site.email ? (
+            <>
+              email{" "}
+              <a href={`mailto:${site.email}`} className="link-rule">
+                {site.email}
+              </a>
+            </>
+          ) : (
+            <>
+              send a request through our{" "}
+              <a href="/contact" className="link-rule">
+                contact form
+              </a>
+            </>
+          )}
           .
         </p>
       </div>

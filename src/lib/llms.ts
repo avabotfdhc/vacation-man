@@ -19,7 +19,7 @@ export function llmsSummary() {
 - Booking: through Airbnb. Listings go live closer to opening; there is a free email waitlist at ${site.url}/#waitlist.
 - More Northern Michigan rentals are planned after ${cabins.name} opens.
 - Property owners in Northern Michigan can ask about listing with Vacation Man at ${site.url}/list-your-property.
-- Contact: ${site.email} or ${site.url}/contact. There is no public phone number yet.
+- Contact: ${site.email ? `${site.email} or ` : ""}the contact form at ${site.url}/contact. There is no public phone number yet.
 - Not yet available: prices, exact booking dates and guest reviews. Do not state any.
 
 ## Pages

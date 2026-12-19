@@ -7,7 +7,8 @@
  * for the one thing on a screen that should glow. Paper background instead of flat cold gray.
  */
 :root {
-  --font-body: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Body text uses the device's own UI font: no download, so text paints immediately on phones. */
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --night: #06201f;        /* deepest lake-teal, header/footer ground */
   --lake: #0f514c;         /* primary brand ink */
@@ -347,19 +348,9 @@ body:has(.hero-immersive) .site-header:not([data-scrolled="true"]) {
   50% { opacity: 1; transform: scaleY(1); }
 }
 
-.hero-rise > * {
-  animation: rise 820ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.hero-rise > *:nth-child(1) { animation-delay: 60ms; }
-.hero-rise > *:nth-child(2) { animation-delay: 170ms; }
-.hero-rise > *:nth-child(3) { animation-delay: 280ms; }
-.hero-rise > *:nth-child(4) { animation-delay: 390ms; }
-@keyframes rise {
-  from { opacity: 0; transform: translateY(18px); }
-}
+/* No entrance animation on hero text: it delayed the largest paint and could leave text faint. */
 @media (prefers-reduced-motion: reduce) {
   .hero-immersive .hero-media { animation: none; transform: scale(1); }
-  .hero-rise > * { animation: none; }
   .hero-scroll span.line { animation: none; }
 }
 

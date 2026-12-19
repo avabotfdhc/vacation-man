@@ -5,12 +5,15 @@ export const absolute = (path = "/") => new URL(path, site.url).toString();
 
 export function pageMeta(opts: { title: string; description: string; path: string; absoluteTitle?: boolean }): Metadata {
   const url = absolute(opts.path);
+  const fullTitle = opts.absoluteTitle ? opts.title : `${opts.title} | ${site.name}`;
+  // Page-level openGraph replaces the root one, so the share image has to be repeated here.
+  const image = { url: absolute("/opengraph-image"), width: 1200, height: 630, alt: `${site.legalName}: ${site.tagline}` };
   return {
     title: opts.absoluteTitle ? { absolute: opts.title } : opts.title,
     description: opts.description,
     alternates: { canonical: url },
-    openGraph: { title: opts.title, description: opts.description, url, siteName: site.legalName, type: "website", locale: "en_US" },
-    twitter: { card: "summary_large_image", title: opts.title, description: opts.description },
+    openGraph: { title: fullTitle, description: opts.description, url, siteName: site.legalName, type: "website", locale: "en_US", images: [image] },
+    twitter: { card: "summary_large_image", title: fullTitle, description: opts.description, images: [image.url] },
   };
 }
 
@@ -44,7 +47,7 @@ function organizationNode() {
     url: site.url,
     logo: { "@type": "ImageObject", "@id": `${site.url}/#logo`, url: absolute("/logo-512.png"), contentUrl: absolute("/logo-512.png"), width: 512, height: 512, caption: site.legalName },
     image: { "@id": `${site.url}/#logo` },
-    email: site.email,
+    ...(site.email ? { email: site.email } : {}),
     ...(site.phone ? { telephone: site.phone } : {}),
     foundingDate: String(site.foundingYear),
     address: postal(site.address),

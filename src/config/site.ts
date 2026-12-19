@@ -10,7 +10,8 @@ export const site = {
     "Vacation Man LLC builds and runs vacation rentals in Northern Michigan. Our first property, Cabins on the Green, opens in 2027 in Lake, Michigan (Clare County): new 2- and 3-bedroom cabins with two full baths at Pleasant Meadows Family Recreation Center.",
   url: "https://thevacationman.com",
   altUrls: ["https://vacationmanllc.com"],
-  email: "hello@thevacationman.com",
+  // Leave blank until the mailbox exists (no MX records yet); every page hides it when blank.
+  email: "" as string,
   phone: "" as string, // leave blank to hide; never invent one
   foundingYear: 2026,
   openingYear: 2027,

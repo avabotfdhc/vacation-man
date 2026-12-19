@@ -12,7 +12,7 @@ const PAGE = {
   title: "Vacation Man LLC | Vacation Rentals in Northern Michigan",
   absoluteTitle: true,
   description:
-    "Vacation Man LLC runs vacation rentals in Northern Michigan. Cabins on the Green opens in 2027 in Lake, MI (Clare County): 2- and 3-bedroom cabins with 2 full baths. Join the waitlist.",
+    "Northern Michigan vacation rentals by Vacation Man LLC. Cabins on the Green opens 2027 in Lake, MI: 2- and 3-bedroom cabins, 2 full baths. Join the waitlist.",
   path: "/",
 };
 export const metadata = pageMeta(PAGE);
@@ -48,7 +48,7 @@ export default function Home() {
           </div>
           <div className="mx-auto w-full max-w-[15rem] sm:max-w-[18rem] md:max-w-sm">
             <div className="rounded-[2rem] bg-white p-3 shadow-2xl shadow-black/40 ring-1 ring-white/20 sm:p-4">
-              <LogoBadge size={420} priority fluid />
+              <LogoBadge size={420} priority fluid alt="Vacation Man logo: a polar bear in a bucket hat and hibiscus shirt holding a brass key" />
             </div>
           </div>
         </div>
@@ -84,7 +84,7 @@ export default function Home() {
             ["Where", `${cabins.venue}, ${cabins.address.street}, ${cabins.address.city}, ${cabins.address.region} ${cabins.address.postalCode} (Clare County).`],
             ["Opening", `${cabins.opening}. The cabins are being built now.`],
             ["How to book", "Through Airbnb. Listings go live closer to opening; join the waitlist to hear first."],
-            ["Contact", `Email ${site.email} or use the contact form.`],
+            ["Contact", site.email ? `Email ${site.email} or use the contact form.` : "Use the contact form on this site. We reply by email."],
           ].map(([t, d]) => (
             <div key={t} className="bg-paper p-6">
               <dt className="eyebrow text-lake">{t}</dt>

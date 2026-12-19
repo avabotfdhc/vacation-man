@@ -8,7 +8,7 @@ import { pageGraph, pageMeta } from "@/lib/seo";
 const PAGE = {
   title: "About Vacation Man LLC",
   description:
-    "Vacation Man LLC is a Northern Michigan vacation rental company based in Lake, MI. We own and run Cabins on the Green, opening 2027, and are adding more rentals up north.",
+    "Vacation Man LLC is a Northern Michigan vacation rental company in Lake, MI. We own Cabins on the Green, opening 2027, and are adding more rentals up north.",
   path: "/about",
 };
 export const metadata = pageMeta(PAGE);
@@ -58,7 +58,7 @@ export default function About() {
         </div>
         <div className="mx-auto w-56 md:w-full md:max-w-xs">
           <div className="mx-auto w-full max-w-xs rounded-[2rem] bg-white p-3 shadow-xl ring-1 ring-fog-deep sm:p-4">
-            <LogoBadge size={320} fluid />
+            <LogoBadge size={320} priority fluid />
           </div>
         </div>
       </div>

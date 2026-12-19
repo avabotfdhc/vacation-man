@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This page does not exist on thevacationman.com.",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/brand/:file*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=31536000" }],
       },
     ];
   },

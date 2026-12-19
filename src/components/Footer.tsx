@@ -20,17 +20,19 @@ export function Footer() {
         <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-4">
-              <LogoBadge size={72} withSurface />
+              <LogoBadge size={72} withSurface alt="" />
               <LogoWordmark light />
             </div>
             <p className="mt-6 max-w-xs text-[0.95rem] leading-relaxed text-fog/75">
               {site.tagline}. Based in {site.address.city}, {site.address.region}, {site.address.county}.
             </p>
-            <p className="mt-5 text-sm">
-              <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-gold">
-                {site.email}
-              </a>
-            </p>
+            {site.email && (
+              <p className="mt-5 text-sm">
+                <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-gold">
+                  {site.email}
+                </a>
+              </p>
+            )}
           </div>
 
           <nav aria-labelledby="footer-properties">
@@ -80,11 +82,13 @@ export function Footer() {
                   Contact form
                 </Link>
               </li>
-              <li>
-                <a href={`mailto:${site.email}`} className={linkCls}>
-                  {site.email}
-                </a>
-              </li>
+              {site.email && (
+                <li>
+                  <a href={`mailto:${site.email}`} className={linkCls}>
+                    {site.email}
+                  </a>
+                </li>
+              )}
               <li>
                 <Link href="/privacy" className={linkCls}>
                   Privacy

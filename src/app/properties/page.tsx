@@ -8,7 +8,7 @@ import { pageGraph, pageMeta } from "@/lib/seo";
 const PAGE = {
   title: "Our Northern Michigan Vacation Rentals",
   description:
-    "Vacation rentals by Vacation Man LLC. Cabins on the Green in Lake, MI (Clare County) opens in 2027 with 2- and 3-bedroom cabins and 2 full baths each. More Northern Michigan rentals coming.",
+    "Cabins on the Green in Lake, MI opens 2027: 2- and 3-bedroom cabins with 2 full baths each, by Vacation Man LLC. More Northern Michigan rentals are coming.",
   path: "/properties",
 };
 export const metadata = pageMeta(PAGE);

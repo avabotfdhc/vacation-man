@@ -16,8 +16,10 @@ export function LogoBadge({
   priority = false,
   withSurface = false,
   fluid = false,
+  alt = "Vacation Man logo",
   className = "",
 }: {
+  alt?: string;
   /** Scale to the parent's width (hero use) instead of a fixed pixel size. */
   fluid?: boolean;
   size?: number;
@@ -28,7 +30,7 @@ export function LogoBadge({
   const img = (
     <Image
       src="/brand/logo-badge.png"
-      alt="Vacation Man badge: a polar bear in a bucket hat and hibiscus shirt holding a brass key, with Lake Woods sign and a Northern Michigan sunset behind him"
+      alt={alt}
       width={512}
       height={512}
       {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
@@ -85,7 +87,7 @@ export function Logo({
 }) {
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
-      <LogoBadge size={size} priority={priority} withSurface />
+      <LogoBadge size={size} priority={priority} withSurface alt="" />
       <LogoWordmark light={light} />
     </span>
   );

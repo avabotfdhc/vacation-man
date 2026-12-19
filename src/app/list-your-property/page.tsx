@@ -8,7 +8,7 @@ import { pageGraph, pageMeta } from "@/lib/seo";
 const PAGE = {
   title: "List Your Northern Michigan Property With Us",
   description:
-    "Own a cabin, cottage or lake home in Northern Michigan or Clare County? Tell Vacation Man LLC about it. Free, no-obligation conversation about renting it to vacation guests.",
+    "Own a cabin, cottage or lake home in Northern Michigan? Tell Vacation Man LLC about it. A free, no-obligation talk about renting it to vacation guests.",
   path: "/list-your-property",
 };
 export const metadata = pageMeta(PAGE);

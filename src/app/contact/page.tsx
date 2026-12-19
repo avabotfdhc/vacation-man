@@ -24,12 +24,16 @@ export default function Contact() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-16 sm:px-6 md:grid-cols-[1fr_1.4fr]">
         <div className="space-y-4 text-ink-soft">
           <h2 className="text-ink">Reach us</h2>
-          <p>
-            Email:{" "}
-            <a href={`mailto:${site.email}`} className="link-rule">
-              {site.email}
-            </a>
-          </p>
+          {site.email ? (
+            <p>
+              Email:{" "}
+              <a href={`mailto:${site.email}`} className="link-rule">
+                {site.email}
+              </a>
+            </p>
+          ) : (
+            <p>Use the form and we&apos;ll reply to the email address you give us.</p>
+          )}
           <p>
             For cabin details and the area guide, visit{" "}
             <a href={cabins.url} className="link-rule">

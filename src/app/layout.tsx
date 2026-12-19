@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Albert_Sans, Fraunces } from "next/font/google";
+import { Fraunces } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { site } from "@/config/site";
@@ -9,18 +9,11 @@ import { Footer } from "@/components/Footer";
 // Variable Fraunces with its optical-size axis: light and fine at headline sizes, sturdy when small.
 const fraunces = Fraunces({
   subsets: ["latin"],
-  axes: ["opsz"],
   variable: "--font-display",
   display: "swap",
   fallback: ["Georgia", "serif"],
 });
 
-const albertSans = Albert_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-  fallback: ["system-ui", "sans-serif"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -51,7 +44,7 @@ export const viewport: Viewport = { themeColor: "#06201f", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${albertSans.variable}`}>
+    <html lang="en" className={fraunces.variable}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
