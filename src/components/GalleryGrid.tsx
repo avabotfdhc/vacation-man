@@ -22,7 +22,8 @@ export function GalleryGrid({ items, eagerFirst = 0 }: { items: Photo[]; eagerFi
                 alt={p.alt}
                 fill
                 layout="grid"
-                priority={i < eagerFirst}
+                priority={i === 0 && eagerFirst > 0}
+                eager={i < eagerFirst}
                 className="object-cover transition duration-500 group-hover:scale-[1.03]"
               />
               {p.rendering && (

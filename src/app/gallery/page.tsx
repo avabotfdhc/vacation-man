@@ -52,7 +52,7 @@ export default function Gallery() {
             <h2 id={`${g.key}-h`}>{g.title}</h2>
             <p className="mt-2 text-ink-soft">{g.blurb}</p>
             <div className="mt-6">
-              <GalleryGrid items={g.photos} eagerFirst={gi === 0 ? 1 : 0} />
+              <GalleryGrid items={g.photos} eagerFirst={gi === 0 ? 3 : 0} />
             </div>
           </section>
         ))}

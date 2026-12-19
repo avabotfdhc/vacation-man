@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     // Phone/tablet/desktop breakpoints for full-width images, and small sizes for cards and logos.
-    deviceSizes: [640, 750, 828, 1080, 1280, 1600, 1920, 2400],
+    deviceSizes: [640, 750, 828, 1080, 1280, 1440, 1600, 1920, 2400],
     imageSizes: [48, 64, 96, 128, 256, 384, 512],
     minimumCacheTTL: 2678400, // 31 days
     unoptimized: false,
