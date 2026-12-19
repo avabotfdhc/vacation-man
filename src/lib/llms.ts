@@ -1,5 +1,7 @@
 import { cabins, site } from "@/config/site";
 import { homeFaqs, ownerFaqs } from "@/lib/content";
+import { posts } from "@/content/posts";
+import { plainText } from "@/components/RichText";
 
 const addr = `${cabins.address.street}, ${cabins.address.city}, ${cabins.address.region} ${cabins.address.postalCode}`;
 
@@ -28,6 +30,11 @@ export function llmsSummary() {
 - [About](${site.url}/about): who Vacation Man LLC is
 - [List your property](${site.url}/list-your-property): for Northern Michigan owners
 - [Contact](${site.url}/contact): send a message
+- [Gallery](${site.url}/gallery): credited photos of Michigan places and cabin renderings
+- [Blog](${site.url}/blog): Northern Michigan trip guides
+
+## Blog posts
+${posts.map((p) => `- [${p.title}](${site.url}/blog/${p.slug}): ${p.description}`).join("\n")}
 - [Full text for AI tools](${site.url}/llms-full.txt)
 `;
 }
@@ -46,5 +53,24 @@ ${faq(homeFaqs)}
 
 ## Frequently asked questions (property owners)
 ${faq(ownerFaqs)}
-`;
+
+${posts
+  .map(
+    (p) => `## Blog: ${p.title}
+URL: ${site.url}/blog/${p.slug}
+Published: ${p.datePublished}. Author: ${site.legalName}.
+
+${p.intro.map(plainText).join("\n\n")}
+
+${p.sections
+  .map((s) => `### ${s.heading}\n${s.paragraphs.map(plainText).join("\n\n")}${s.list ? "\n" + s.list.map((l) => `- ${plainText(l)}`).join("\n") : ""}`)
+  .join("\n\n")}
+
+### Questions
+${p.faqs.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n")}
+
+Sources: ${p.sources.map((s) => `${s.name} (${s.url})`).join("; ")}
+`,
+  )
+  .join("\n")}`;
 }

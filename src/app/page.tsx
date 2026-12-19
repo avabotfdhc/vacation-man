@@ -1,12 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cabins, site } from "@/config/site";
 import { CabinsCard } from "@/components/CabinsCard";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
-import { LogoBadge } from "@/components/Logo";
+import { PostCard } from "@/components/PostCard";
+import { photoById } from "@/content/photos";
+import { posts } from "@/content/posts";
 import { WaitlistForm } from "@/components/Forms";
 import { homeFaqs } from "@/lib/content";
-import { pageGraph, pageMeta } from "@/lib/seo";
+import { imageObjectNode, pageGraph, pageMeta, photoId } from "@/lib/seo";
 
 const PAGE = {
   title: "Vacation Man LLC | Vacation Rentals in Northern Michigan",
@@ -17,41 +20,58 @@ const PAGE = {
 };
 export const metadata = pageMeta(PAGE);
 
+/** Full-width hero photo: a wide, bright Lake Michigan shot (see src/content/photos.ts). */
+const HERO_PHOTO_ID = "sleeping-bear-dunes-blue-lake";
+
 export default function Home() {
+  const heroPhoto = photoById(HERO_PHOTO_ID);
   return (
     <>
-      {/* Hero: badge full and proud, editorial dark banner in Vacation Man's own lake-teal. */}
-      <section className="hero-immersive !min-h-0 !items-center bg-night pb-16 pt-28 sm:pb-20 sm:pt-32">
-        <div className="relative z-[2] mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 md:grid-cols-[1.35fr_1fr] md:gap-10">
-          <div className="hero-rise">
-            <p className="eyebrow text-gold">{site.legalName}</p>
-            <h1 className="mt-3 text-fog">Vacation Rentals in Northern Michigan</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-fog/85">
-              We build and run cozy, well-kept places to stay up north. Our first property,{" "}
-              <a href={cabins.url} className="link-rule !text-gold !decoration-gold-deep">
+      {/* Hero: full-width Lake Michigan photo, navy scrim for legibility, headline and CTAs. */}
+      <section className="hero-immersive pb-16 pt-32 sm:pb-20 sm:pt-36">
+        {heroPhoto && (
+          <Image
+            src={heroPhoto.src}
+            alt={heroPhoto.alt}
+            fill
+            sizes="100vw"
+            placeholder="blur"
+            loading="eager"
+            fetchPriority="high"
+            quality={60}
+            className="hero-media object-cover"
+          />
+        )}
+        <div className="relative z-[2] mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <p className="eyebrow text-gold">{site.legalName} &middot; Northern Michigan</p>
+            <h1 className="mt-3 text-white [text-shadow:0_2px_18px_rgba(11,37,69,0.45)]">Vacation Rentals in Northern Michigan</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/95">
+              Lakes, dunes and summer nights up north. Our first property,{" "}
+              <a href={cabins.url} className="font-semibold text-gold underline decoration-gold/70 underline-offset-4">
                 {cabins.name}
               </a>
-              , opens in {site.openingYear} in Lake, Michigan, with more Northern Michigan rentals to follow.
+              , opens in {site.openingYear} in Lake, Michigan, right in the middle of it all.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#waitlist" className="btn btn-gold">
                 Join the {site.openingYear} waitlist
               </a>
-              <a href={cabins.url} className="btn btn-glass">
-                See Cabins on the Green
-              </a>
-            </div>
-            <p className="mt-7 inline-flex items-center gap-2 rounded-full bg-fog/10 px-4 py-1.5 text-sm text-fog/90">
-              <span className="h-2 w-2 rounded-full bg-gold" aria-hidden="true" /> Opening {site.openingYear} &middot; Clare
-              County, MI
-            </p>
-          </div>
-          <div className="mx-auto w-full max-w-[15rem] sm:max-w-[18rem] md:max-w-sm">
-            <div className="rounded-[2rem] bg-white p-3 shadow-2xl shadow-black/40 ring-1 ring-white/20 sm:p-4">
-              <LogoBadge size={420} priority fluid alt="Vacation Man logo: a polar bear in a bucket hat and hibiscus shirt holding a brass key" />
+              <Link href="/gallery" prefetch={false} className="btn btn-glass">
+                See Michigan in photos
+              </Link>
             </div>
           </div>
         </div>
+        {heroPhoto && (
+          <p className="absolute bottom-2 right-3 z-[2] text-[0.7rem] text-white/80">
+            {heroPhoto.caption}. Photo:{" "}
+            <a href={heroPhoto.credit.url} className="underline">
+              {heroPhoto.credit.name}
+            </a>{" "}
+            / Unsplash
+          </p>
+        )}
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6" aria-labelledby="properties">
@@ -110,6 +130,27 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6" aria-labelledby="blog-strip">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow text-lake">From the blog</p>
+            <h2 id="blog-strip" className="mt-2">
+              Plan your summer up north
+            </h2>
+          </div>
+          <Link href="/blog" prefetch={false} className="link-rule">
+            All trip guides
+          </Link>
+        </div>
+        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.slice(0, 3).map((p) => (
+            <li key={p.slug} className="relative">
+              <PostCard post={p} heroPhotoId={p.heroPhotoId} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section id="waitlist" className="mx-auto max-w-6xl scroll-mt-6 px-4 pt-20 sm:px-6" aria-labelledby="waitlist-h">
         <div className="grid gap-8 rounded-3xl bg-lake-pale p-7 sm:p-10 md:grid-cols-[1fr_1.2fr]">
           <div>
@@ -147,7 +188,7 @@ export default function Home() {
         </div>
       </section>
 
-      <JsonLd data={pageGraph({ ...PAGE, faqs: homeFaqs })} />
+      <JsonLd data={pageGraph({ ...PAGE, faqs: homeFaqs, ...(heroPhoto ? { extra: [imageObjectNode(heroPhoto)], primaryImageId: photoId(heroPhoto) } : {}) })} />
     </>
   );
 }

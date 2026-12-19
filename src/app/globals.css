@@ -1,37 +1,36 @@
 @import "tailwindcss";
 
 /*
- * Vacation Man palette: Northern Michigan lake + timber, in Vacation Man's own colors (not
- * Cabins on the Green's pine). Lake teal reads like deep, still water; timber amber is the
- * cedar/backpack tone from the badge; dune gold is the lit, lantern-warm accent used sparingly
- * for the one thing on a screen that should glow. Paper background instead of flat cold gray.
+ * Vacation Man palette, "Lake & sunshine": Lake Michigan blue as the brand color, sandy off-white
+ * paper, a sunny yellow accent, a touch of pine green, and deep navy for text. Token names are kept
+ * from the earlier palette (night/lake/timber/gold/fog) so components didn't need renaming:
+ *   night = deep navy, lake = Lake Michigan blue, timber = pine, gold = sunshine, fog = sand.
  */
 :root {
-  /* Body text uses the device's own UI font: no download, so text paints immediately on phones. */
   --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  --night: #06201f;        /* deepest lake-teal, header/footer ground */
-  --lake: #0f514c;         /* primary brand ink */
-  --lake-deep: #0a3d3a;
-  --lake-mid: #1b8077;
-  --lake-light: #8bd3c7;
-  --lake-pale: #e3f5f0;
+  --night: #0b2545;        /* deep navy: text, footer */
+  --lake: #0a6c91;         /* Lake Michigan blue: links, primary buttons (white text 5.7:1) */
+  --lake-deep: #08506d;
+  --lake-mid: #19a7c4;     /* turquoise shallows: decorative only */
+  --lake-light: #8fdcea;
+  --lake-pale: #e5f6fa;    /* sky wash for panels */
 
-  --timber: #7a4d1b;       /* cedar/backpack amber */
-  --timber-deep: #5c3a14;
-  --timber-light: #e4a548;
+  --timber: #2e6a4f;       /* pine green */
+  --timber-deep: #1f4d39;
+  --timber-light: #cfe8d9;
 
-  --gold: #e79b11;         /* dune gold — the one lit accent */
-  --gold-deep: #c98300;
+  --gold: #ffc83d;         /* sunshine: the one bright accent (navy text on it) */
+  --gold-deep: #b07d00;    /* underline/rule tint; not for small text on white */
 
-  --fog: #f7f4ec;          /* warm paper background, not cold gray */
-  --fog-deep: #e6dfcf;     /* hairlines on paper */
+  --fog: #fbf8f1;          /* sandy white page background */
+  --fog-deep: #ebe3d2;     /* hairlines on sand */
   --paper: #ffffff;
 
-  --ink: #10211d;
-  --ink-soft: #4b5b55;
+  --ink: #0b2545;
+  --ink-soft: #3f5573;
 
-  --flag: #b3372a;         /* required asterisks, errors */
+  --flag: #b3372a;
 
   --header-h: 4.5rem;
   --banner-h: 2.25rem;
@@ -113,7 +112,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold-deep);
+  outline: 2px solid var(--lake);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -176,7 +175,7 @@ a {
 .btn-glass {
   color: #fff;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
-  background: rgba(6, 32, 31, 0.25);
+  background: rgba(11, 37, 69, 0.28);
   backdrop-filter: blur(6px);
 }
 .btn-glass:hover {
@@ -234,9 +233,11 @@ a {
   top: 0;
   z-index: 40;
   height: var(--header-h);
-  background: var(--night);
-  color: #fff;
-  transition: background-color 220ms ease, box-shadow 220ms ease;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--fog-deep);
+  --hdr-tag: var(--lake);
+  transition: background-color 220ms ease, box-shadow 220ms ease, color 220ms ease;
 }
 body:has(.hero-immersive) .site-header {
   position: fixed;
@@ -248,16 +249,24 @@ body:has(.hero-immersive):has(.opening-banner) .site-header:not([data-scrolled="
   top: var(--banner-h);
 }
 body:has(.hero-immersive) .site-header:not([data-scrolled="true"]) {
-  background: linear-gradient(to bottom, rgba(6, 32, 31, 0.6), rgba(6, 32, 31, 0));
+  background: linear-gradient(to bottom, rgba(11, 37, 69, 0.55), rgba(11, 37, 69, 0));
+  color: #fff;
+  box-shadow: none;
+  --hdr-tag: var(--gold);
 }
-.site-header[data-scrolled="true"] {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+.site-header .nav-link {
+  color: inherit;
+  opacity: 0.88;
+}
+.site-header .nav-link:hover {
+  opacity: 1;
+  border-color: var(--gold);
 }
 
 /* ---------- Hero ---------- */
 .hero-immersive {
   position: relative;
-  min-height: min(86svh, 46rem);
+  min-height: min(88svh, 48rem);
   display: flex;
   align-items: flex-end;
   color: #fff;
@@ -270,10 +279,10 @@ body:has(.hero-immersive) .site-header:not([data-scrolled="true"]) {
   position: absolute;
   inset: 0;
   z-index: 1;
+  /* Navy scrim, strongest behind the headline (bottom-left), so white text stays AA on any photo. */
   background:
-    linear-gradient(to top, rgba(6, 32, 31, 0.94) 0%, rgba(6, 32, 31, 0.76) 22%, rgba(6, 32, 31, 0.32) 48%, rgba(6, 32, 31, 0.1) 70%, rgba(6, 32, 31, 0.3) 100%),
-    linear-gradient(to right, rgba(6, 32, 31, 0.55) 0%, rgba(6, 32, 31, 0.12) 42%, rgba(6, 32, 31, 0) 70%),
-    radial-gradient(130% 90% at 50% 8%, rgba(6, 32, 31, 0) 55%, rgba(6, 32, 31, 0.4) 100%);
+    linear-gradient(to top, rgba(11, 37, 69, 0.8) 0%, rgba(11, 37, 69, 0.45) 32%, rgba(11, 37, 69, 0.08) 62%, rgba(11, 37, 69, 0) 80%, rgba(11, 37, 69, 0.28) 100%),
+    linear-gradient(to right, rgba(11, 37, 69, 0.45) 0%, rgba(11, 37, 69, 0.1) 45%, rgba(11, 37, 69, 0) 65%);
   pointer-events: none;
 }
 .hero-immersive .hero-media {
@@ -369,7 +378,7 @@ body:has(.hero-immersive) .site-header:not([data-scrolled="true"]) {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(to top, rgba(6, 32, 31, 0.94) 0%, rgba(6, 32, 31, 0.72) 38%, rgba(6, 32, 31, 0.18) 68%, rgba(6, 32, 31, 0) 88%);
+  background: linear-gradient(to top, rgba(11, 37, 69, 0.9) 0%, rgba(11, 37, 69, 0.65) 38%, rgba(11, 37, 69, 0.15) 68%, rgba(11, 37, 69, 0) 88%);
   pointer-events: none;
 }
 .tile > .tile-body {
@@ -393,7 +402,7 @@ a.tile:hover img,
   border-radius: 1.25rem;
   background: var(--paper);
   border: 1px solid var(--fog-deep);
-  box-shadow: 0 1px 2px rgba(16, 33, 29, 0.04), 0 12px 32px -20px rgba(16, 33, 29, 0.25);
+  box-shadow: 0 1px 2px rgba(11, 37, 69, 0.04), 0 12px 32px -20px rgba(11, 37, 69, 0.25);
 }
 
 .ruled-list > li + li {

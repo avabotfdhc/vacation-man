@@ -6,6 +6,8 @@ import { Logo } from "./Logo";
 
 const nav = [
   { href: "/properties", label: "Properties" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/list-your-property", label: "List with us" },
   { href: "/contact", label: "Contact" },
@@ -26,17 +28,17 @@ export function Header() {
     <header className="site-header" data-scrolled={scrolled || open ? "true" : "false"}>
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" prefetch={false} className="min-w-0 no-underline">
-          <Logo size={44} light />
+          <Logo size={44} inherit />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-7 text-[0.95rem]">
+          <ul className="flex items-center gap-6 text-[0.95rem] font-medium">
             {nav.map((n) => (
               <li key={n.href}>
                 <Link
                   href={n.href}
                   prefetch={false}
-                  className="inline-flex items-center border-b border-transparent py-2 text-fog/85 no-underline transition hover:border-gold hover:text-fog"
+                  className="nav-link inline-flex items-center border-b-2 border-transparent py-2 no-underline transition"
                 >
                   {n.label}
                 </Link>
@@ -53,7 +55,7 @@ export function Header() {
 
         <button
           type="button"
-          className="-mr-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-fog lg:hidden"
+          className="-mr-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -66,7 +68,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-fog/10 bg-night px-4 pb-6 lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-fog-deep bg-paper px-4 pb-6 text-ink shadow-lg lg:hidden">
           <ul className="flex flex-col pt-2">
             {nav.map((n) => (
               <li key={n.href}>
@@ -74,7 +76,7 @@ export function Header() {
                   href={n.href}
                   prefetch={false}
                   onClick={() => setOpen(false)}
-                  className="block py-3 text-[1.05rem] text-fog/90 no-underline"
+                  className="block py-3 text-[1.05rem] text-ink no-underline"
                 >
                   {n.label}
                 </Link>

@@ -56,16 +56,21 @@ export function LogoWordmark({
   className = "",
   tagline = true,
   light = false,
+  inherit = false,
 }: {
   className?: string;
   tagline?: boolean;
   light?: boolean;
+  /** Take colors from the parent (the header switches between light and over-photo modes). */
+  inherit?: boolean;
 }) {
+  const nameCls = inherit ? "" : light ? "text-fog" : "text-ink";
+  const tagCls = inherit ? "text-[color:var(--hdr-tag)]" : light ? "text-gold" : "text-lake";
   return (
     <span className={`flex flex-col leading-none ${className}`}>
-      <span className={`display text-xl ${light ? "text-fog" : "text-ink"}`}>Vacation Man</span>
+      <span className={`display text-xl ${nameCls}`}>Vacation Man</span>
       {tagline && (
-        <span className={`mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] ${light ? "text-gold" : "text-timber"}`}>
+        <span className={`mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] ${tagCls}`}>
           Your Key to Up North
         </span>
       )}
@@ -78,17 +83,19 @@ export function Logo({
   size = 48,
   priority = false,
   light = false,
+  inherit = false,
   className = "",
 }: {
   size?: number;
   priority?: boolean;
   light?: boolean;
+  inherit?: boolean;
   className?: string;
 }) {
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
       <LogoBadge size={size} priority={priority} withSurface alt="" />
-      <LogoWordmark light={light} />
+      <LogoWordmark light={light} inherit={inherit} />
     </span>
   );
 }

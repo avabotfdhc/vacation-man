@@ -20,19 +20,19 @@ export default async function Image() {
           alignItems: "center",
           gap: 60,
           padding: "0 80px",
-          background: "#06201f",
-          color: "#f7f4ec",
+          background: "linear-gradient(160deg, #e5f6fa 0%, #fbf8f1 62%, #fff1c7 100%)",
+          color: "#0b2545",
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={badgeDataUri} width={420} height={420} alt="" />
+        <img src={badgeDataUri} width={420} height={420} alt="" style={{ borderRadius: 40, boxShadow: "0 20px 50px rgba(11,37,69,0.18)" }} />
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 24, letterSpacing: 4, color: "#e79b11", textTransform: "uppercase" }}>Vacation Man LLC</div>
+          <div style={{ fontSize: 24, letterSpacing: 4, color: "#0a6c91", textTransform: "uppercase" }}>Vacation Man LLC</div>
           <div style={{ fontSize: 66, lineHeight: 1.05, marginTop: 16, display: "flex", flexDirection: "column" }}>
             <span>Vacation Rentals,</span>
             <span>Northern Michigan</span>
           </div>
-          <div style={{ fontSize: 28, marginTop: 24, color: "#8bd3c7" }}>Cabins on the Green · Lake, MI · Opening 2027</div>
+          <div style={{ fontSize: 28, marginTop: 24, color: "#2e6a4f" }}>Cabins on the Green · Lake, MI · Opening 2027</div>
         </div>
       </div>
     ),

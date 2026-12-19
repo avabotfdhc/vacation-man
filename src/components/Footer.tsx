@@ -60,6 +60,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/gallery" className={linkCls}>
+                  Gallery
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog" className={linkCls}>
+                  Blog
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className={linkCls}>
                   About
                 </Link>
@@ -89,6 +99,11 @@ export function Footer() {
                   </a>
                 </li>
               )}
+              <li>
+                <Link href="/photo-credits" className={linkCls}>
+                  Photo credits
+                </Link>
+              </li>
               <li>
                 <Link href="/privacy" className={linkCls}>
                   Privacy

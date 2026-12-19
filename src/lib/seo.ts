@@ -3,16 +3,24 @@ import { cabins, site } from "@/config/site";
 
 export const absolute = (path = "/") => new URL(path, site.url).toString();
 
-export function pageMeta(opts: { title: string; description: string; path: string; absoluteTitle?: boolean }): Metadata {
+export function pageMeta(opts: {
+  title: string;
+  description: string;
+  path: string;
+  absoluteTitle?: boolean;
+  /** Overrides the default share image (e.g. a blog post's hero photo). */
+  image?: { url: string; width: number; height: number; alt: string };
+  article?: { publishedTime: string };
+}): Metadata {
   const url = absolute(opts.path);
   const fullTitle = opts.absoluteTitle ? opts.title : `${opts.title} | ${site.name}`;
   // Page-level openGraph replaces the root one, so the share image has to be repeated here.
-  const image = { url: absolute("/opengraph-image"), width: 1200, height: 630, alt: `${site.legalName}: ${site.tagline}` };
+  const image = opts.image ?? { url: absolute("/opengraph-image"), width: 1200, height: 630, alt: `${site.legalName}: ${site.tagline}` };
   return {
     title: opts.absoluteTitle ? { absolute: opts.title } : opts.title,
     description: opts.description,
     alternates: { canonical: url },
-    openGraph: { title: fullTitle, description: opts.description, url, siteName: site.legalName, type: "website", locale: "en_US", images: [image] },
+    openGraph: { title: fullTitle, description: opts.description, url, siteName: site.legalName, locale: "en_US", images: [image], ...(opts.article ? { type: "article", publishedTime: opts.article.publishedTime, authors: [site.url] } : { type: "website" }) },
     twitter: { card: "summary_large_image", title: fullTitle, description: opts.description, images: [image.url] },
   };
 }
@@ -134,10 +142,15 @@ export function pageGraph(opts: {
   title: string;
   description: string;
   path: string;
-  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage" | "ItemPage";
   crumbs?: Crumb[];
   faqs?: Faq[];
   about?: "organization" | "cabins";
+  /** Extra nodes for this page (BlogPosting, ImageGallery, ImageObjects...). */
+  extra?: object[];
+  /** @id of the node this page is mainly about, when it's one of `extra`. */
+  mainEntityId?: string;
+  primaryImageId?: string;
 }) {
   const url = absolute(opts.path);
   const webpageId = pageId(opts.path, "webpage");
@@ -158,13 +171,18 @@ export function pageGraph(opts: {
       inLanguage: "en-US",
       isPartOf: { "@id": websiteId },
       about: { "@id": aboutId },
-      ...(opts.about === "cabins" ? { mainEntity: { "@id": cabinsLodgingId } } : {}),
+      ...(opts.mainEntityId
+        ? { mainEntity: { "@id": opts.mainEntityId } }
+        : opts.about === "cabins"
+          ? { mainEntity: { "@id": cabinsLodgingId } }
+          : {}),
       publisher: { "@id": organizationId },
-      primaryImageOfPage: { "@id": `${site.url}/#logo` },
+      primaryImageOfPage: { "@id": opts.primaryImageId ?? `${site.url}/#logo` },
       ...(opts.crumbs ? { breadcrumb: { "@id": breadcrumbId } } : {}),
       ...(opts.faqs ? { hasPart: { "@id": faqId } } : {}),
     },
   ];
+  if (opts.extra) graph.push(...opts.extra);
   if (opts.crumbs) {
     graph.push({
       "@type": "BreadcrumbList",
@@ -183,4 +201,89 @@ export function pageGraph(opts: {
     });
   }
   return { "@context": "https://schema.org", "@graph": graph };
+}
+
+
+/* ---------- Photos, gallery and blog ---------- */
+
+import type { Photo } from "@/content/photos";
+import type { Post } from "@/content/types";
+
+export const photoId = (p: Photo) => `${site.url}/photo-credits#${p.id}`;
+
+/** ImageObject for a photo, served from this site, with creator, license and place. */
+export function imageObjectNode(p: Photo) {
+  return {
+    "@type": "ImageObject",
+    "@id": photoId(p),
+    contentUrl: absolute(p.src.src),
+    url: absolute(p.src.src),
+    width: p.src.width,
+    height: p.src.height,
+    name: p.caption,
+    caption: p.caption,
+    description: p.alt,
+    creator: p.rendering ? { "@id": cabinsId } : { "@type": "Person", name: p.credit.name, url: p.credit.url },
+    creditText: p.rendering ? "Rendering: Cabins on the Green" : `Photo: ${p.credit.name} on ${p.source.name}`,
+    copyrightNotice: p.rendering ? site.legalName : p.credit.name,
+    license: p.license.url,
+    acquireLicensePage: p.source.url,
+    contentLocation: { "@type": "Place", name: p.place, address: { "@type": "PostalAddress", addressRegion: "MI", addressCountry: "US" } },
+    ...(p.rendering ? { genre: "Architectural rendering" } : { genre: "Landscape photograph" }),
+  };
+}
+
+export function galleryNode(path: string, name: string, photos: Photo[]) {
+  return {
+    "@type": "ImageGallery",
+    "@id": `${absolute(path)}#gallery`,
+    name,
+    url: absolute(path),
+    about: { "@type": "Place", name: "Northern Michigan" },
+    publisher: { "@id": organizationId },
+    image: photos.map((p) => ({ "@id": photoId(p) })),
+  };
+}
+
+export const postUrl = (slug: string) => `/blog/${slug}`;
+
+export function blogPostingNode(post: Post, hero: Photo | undefined, wordCount: number) {
+  const url = absolute(postUrl(post.slug));
+  return {
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: post.title,
+    description: post.description,
+    url,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    isPartOf: { "@type": "Blog", "@id": `${absolute("/blog")}#blog`, name: `${site.name} travel blog`, url: absolute("/blog") },
+    datePublished: post.datePublished,
+    dateModified: post.datePublished,
+    inLanguage: "en-US",
+    author: { "@id": organizationId },
+    publisher: { "@id": organizationId },
+    ...(hero ? { image: { "@id": photoId(hero) } } : {}),
+    keywords: post.keywords.join(", "),
+    wordCount,
+    about: { "@type": "Place", name: "Northern Michigan" },
+    citation: post.sources.map((s) => ({ "@type": "CreativeWork", name: s.name, url: s.url })),
+  };
+}
+
+export function blogNode(posts: Post[]) {
+  return {
+    "@type": "Blog",
+    "@id": `${absolute("/blog")}#blog`,
+    name: `${site.name} travel blog`,
+    url: absolute("/blog"),
+    publisher: { "@id": organizationId },
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      "@id": `${absolute(postUrl(p.slug))}#article`,
+      headline: p.title,
+      url: absolute(postUrl(p.slug)),
+      datePublished: p.datePublished,
+      author: { "@id": organizationId },
+    })),
+  };
 }

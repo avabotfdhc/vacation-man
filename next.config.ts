@@ -8,6 +8,11 @@ const ALIASES = ["vacationmanllc.com", "www.vacationmanllc.com"];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400,
+    qualities: [60, 75],
+  },
   poweredByHeader: false,
   async redirects() {
     return ALIASES.map((host) => ({
