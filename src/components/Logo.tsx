@@ -1,8 +1,88 @@
 import Image from "next/image";
 
 /**
- * Brand emblem, served from /brand/logo.svg (source: src/lib/logo-svg.ts).
+ * Vacation Man brand mark: the polar-bear badge (key, bucket hat, hibiscus shirt, lake sunset),
+ * sourced from public/brand/logo-badge.png.
+ *
+ * The badge is dense, full-color art — it goes to mush if it's crammed into a small circle with
+ * no padding. Two rules keep it readable everywhere it appears:
+ *  1. Never show it under ~40px without a paper/night surface behind it (the `withSurface` prop).
+ *  2. In the header (the most cramped spot) pair a modestly sized badge with the wordmark, so the
+ *     mark only has to carry the bear/key illustration — the brand name is set in type, not baked
+ *     into the badge at a size where it can't be read anyway.
  */
-export function Logo({ size = 44, priority = false }: { size?: number; priority?: boolean }) {
-  return <Image src="/brand/logo.svg" alt="" width={size} height={size} priority={priority} unoptimized />;
+export function LogoBadge({
+  size = 44,
+  priority = false,
+  withSurface = false,
+  className = "",
+}: {
+  size?: number;
+  priority?: boolean;
+  withSurface?: boolean;
+  className?: string;
+}) {
+  const img = (
+    <Image
+      src="/brand/logo-badge.png"
+      alt="Vacation Man badge: a polar bear in a bucket hat and hibiscus shirt holding a brass key, with Lake Woods sign and a Northern Michigan sunset behind him"
+      width={512}
+      height={512}
+      priority={priority}
+      className={`h-auto object-contain ${className || "w-full"}`}
+      style={{ width: size, height: size }}
+    />
+  );
+
+  if (!withSurface) return img;
+
+  return (
+    <span
+      className="inline-flex shrink-0 items-center justify-center rounded-full bg-paper p-1.5 shadow-sm ring-1 ring-fog-deep/70"
+      style={{ width: size + 12, height: size + 12 }}
+    >
+      {img}
+    </span>
+  );
+}
+
+export function LogoWordmark({
+  className = "",
+  tagline = true,
+  light = false,
+}: {
+  className?: string;
+  tagline?: boolean;
+  light?: boolean;
+}) {
+  return (
+    <span className={`flex flex-col leading-none ${className}`}>
+      <span className={`display text-xl ${light ? "text-fog" : "text-ink"}`}>Vacation Man</span>
+      {tagline && (
+        <span className={`mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] ${light ? "text-gold" : "text-timber"}`}>
+          Your Key to Up North
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** Full lockup: badge (with a breathing-room surface) + wordmark. Used in the header and footer. */
+export function Logo({
+  size = 48,
+  priority = false,
+  light = false,
+  className = "",
+}: {
+  size?: number;
+  priority?: boolean;
+  light?: boolean;
+  className?: string;
+}) {
+  return (
+    <span className={`inline-flex items-center gap-3 ${className}`}>
+      <LogoBadge size={size} priority={priority} withSurface />
+      <LogoWordmark light={light} />
+    </span>
+  );
 }

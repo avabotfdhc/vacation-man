@@ -3,7 +3,7 @@ import { cabins, site } from "@/config/site";
 import { CabinsCard } from "@/components/CabinsCard";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
-import { Logo } from "@/components/Logo";
+import { LogoBadge } from "@/components/Logo";
 import { WaitlistForm } from "@/components/Forms";
 import { homeFaqs } from "@/lib/content";
 import { cabinsLodgingLd, faqLd, pageMeta } from "@/lib/seo";
@@ -19,38 +19,51 @@ export const metadata = pageMeta({
 export default function Home() {
   return (
     <>
-      <section className="bg-night text-fog">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-10 sm:px-6 md:grid-cols-[1.4fr_1fr] md:pb-24 md:pt-16">
-          <div>
-            <p className="eyebrow text-lantern">{site.legalName}</p>
+      {/* Hero: badge full and proud, editorial dark banner in Vacation Man's own lake-teal. */}
+      <section className="hero-immersive !min-h-0 !items-center bg-night pb-16 pt-28 sm:pb-20 sm:pt-32">
+        <div className="relative z-[1] mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 md:grid-cols-[1.35fr_1fr] md:gap-10">
+          <div className="hero-rise">
+            <p className="eyebrow text-gold">{site.legalName}</p>
             <h1 className="mt-3 text-fog">Vacation Rentals in Northern Michigan</h1>
-            <p className="mt-5 max-w-xl text-lg text-fog/85">
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-fog/85">
               We build and run cozy, well-kept places to stay up north. Our first property,{" "}
-              <a href={cabins.url} className="text-lantern underline">{cabins.name}</a>, opens in {site.openingYear} in Lake,
-              Michigan, with more Northern Michigan rentals to follow.
+              <a href={cabins.url} className="link-rule !text-gold !decoration-gold-deep">
+                {cabins.name}
+              </a>
+              , opens in {site.openingYear} in Lake, Michigan, with more Northern Michigan rentals to follow.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#waitlist" className="btn btn-lantern">Join the 2027 waitlist</a>
-              <a href={cabins.url} className="btn btn-ghost text-fog">See Cabins on the Green</a>
+              <a href="#waitlist" className="btn btn-gold">
+                Join the {site.openingYear} waitlist
+              </a>
+              <a href={cabins.url} className="btn btn-glass">
+                See Cabins on the Green
+              </a>
             </div>
-            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-fog/10 px-4 py-1.5 text-sm text-fog/90">
-              <span className="h-2 w-2 rounded-full bg-lantern" aria-hidden="true" /> Opening 2027 · Clare County, MI
+            <p className="mt-7 inline-flex items-center gap-2 rounded-full bg-fog/10 px-4 py-1.5 text-sm text-fog/90">
+              <span className="h-2 w-2 rounded-full bg-gold" aria-hidden="true" /> Opening {site.openingYear} &middot; Clare
+              County, MI
             </p>
           </div>
-          <div className="mx-auto w-56 sm:w-72 md:w-full md:max-w-sm">
-            <Logo size={360} priority />
+          <div className="mx-auto w-48 sm:w-64 md:w-full md:max-w-sm">
+            <LogoBadge size={420} priority withSurface className="w-full" />
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6" aria-labelledby="properties">
-        <p className="eyebrow text-lake">Our properties</p>
-        <h2 id="properties" className="mt-2">Where you can stay</h2>
+      <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6" aria-labelledby="properties">
+        <span className="key-rule">
+          <KeyMark />
+        </span>
+        <p className="eyebrow mt-4 text-lake">Our properties</p>
+        <h2 id="properties" className="mt-2">
+          Where you can stay
+        </h2>
         <div className="mt-8">
           <CabinsCard />
         </div>
-        <div className="mt-6 rounded-3xl border border-dashed border-forest/40 bg-green-pale/60 p-7 sm:p-10">
-          <p className="eyebrow text-forest">Coming soon</p>
+        <div className="mt-6 card !rounded-3xl border-dashed !border-timber/35 bg-timber-light/15 p-7 sm:p-10">
+          <p className="eyebrow text-timber">Coming soon</p>
           <h3 className="mt-2 text-2xl">More Northern Michigan rentals</h3>
           <p className="mt-3 max-w-2xl text-ink-soft">
             Lake cabins, family getaways and quiet spots in the woods. We&apos;re adding more places across Northern
@@ -59,7 +72,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6" aria-labelledby="why">
+      <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6" aria-labelledby="why">
         <h2 id="why">Why stay with Vacation Man</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-3">
           {[
@@ -67,7 +80,7 @@ export default function Home() {
             ["Easy to get to", "Right on M-115 in Clare County, about halfway up north from most of lower Michigan."],
             ["Simple booking", "Book through Airbnb with the protections and payment options you already trust."],
           ].map(([t, d]) => (
-            <div key={t} className="rounded-2xl bg-paper p-6 shadow-sm ring-1 ring-fog-deep">
+            <div key={t} className="card p-6">
               <h3>{t}</h3>
               <p className="mt-2 text-ink-soft">{d}</p>
             </div>
@@ -75,11 +88,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="waitlist" className="mx-auto max-w-6xl scroll-mt-6 px-4 pt-16 sm:px-6" aria-labelledby="waitlist-h">
+      <section id="waitlist" className="mx-auto max-w-6xl scroll-mt-6 px-4 pt-20 sm:px-6" aria-labelledby="waitlist-h">
         <div className="grid gap-8 rounded-3xl bg-lake-pale p-7 sm:p-10 md:grid-cols-[1fr_1.2fr]">
           <div>
             <p className="eyebrow text-lake">Opening {site.openingYear}</p>
-            <h2 id="waitlist-h" className="mt-2">Be first in line for 2027</h2>
+            <h2 id="waitlist-h" className="mt-2">
+              Be first in line for {site.openingYear}
+            </h2>
             <p className="mt-3 text-ink-soft">
               The cabins are being built now. Join the waitlist and we&apos;ll email you when the Airbnb listings go live,
               plus news about new Vacation Man rentals.
@@ -89,19 +104,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6" aria-labelledby="owners">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-paper p-7 ring-1 ring-fog-deep sm:p-10 md:flex-row md:items-center">
+      <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6" aria-labelledby="owners">
+        <div className="flex flex-col items-start justify-between gap-6 card !rounded-3xl p-7 sm:p-10 md:flex-row md:items-center">
           <div>
             <h2 id="owners">Own a place up north?</h2>
             <p className="mt-2 max-w-2xl text-ink-soft">
               We&apos;re talking with Northern Michigan owners who want help renting their cabin or lake home.
             </p>
           </div>
-          <Link href="/list-your-property" prefetch={false} className="btn btn-lantern shrink-0">List your property with us</Link>
+          <Link href="/list-your-property" prefetch={false} className="btn btn-gold shrink-0">
+            List your property with us
+          </Link>
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 pt-16 sm:px-6" aria-labelledby="faq">
+      <section className="mx-auto max-w-3xl px-4 py-20 sm:px-6" aria-labelledby="faq">
         <h2 id="faq">Questions</h2>
         <div className="mt-6">
           <Faq items={homeFaqs} />
@@ -110,5 +127,16 @@ export default function Home() {
 
       <JsonLd data={[faqLd(homeFaqs), cabinsLodgingLd()]} />
     </>
+  );
+}
+
+/** The badge's brass key, drawn as a quiet section mark — Vacation Man's answer to a wordmark rule. */
+function KeyMark() {
+  return (
+    <svg viewBox="0 0 44 14" fill="none" aria-hidden="true">
+      <circle cx="7" cy="7" r="5.5" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M12 7h30" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M32 7v4M38 7v5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
   );
 }

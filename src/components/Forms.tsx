@@ -16,7 +16,7 @@ async function post(url: string, form: HTMLFormElement) {
 }
 
 const input =
-  "mt-1 w-full rounded-lg border border-fog-deep bg-paper px-3 py-2.5 text-ink outline-none focus:border-lake focus:ring-2 focus:ring-lake/30";
+  "mt-1 w-full rounded-lg border border-fog-deep bg-paper px-3 py-2.5 text-ink outline-none transition focus:border-lake focus:ring-2 focus:ring-lake/25";
 const label = "block text-sm font-medium text-ink";
 
 function Honeypot() {
@@ -28,7 +28,7 @@ function Honeypot() {
 }
 
 function Result({ s }: { s: Status }) {
-  if (s.state === "error") return <p role="alert" className="mt-3 text-sm text-hibiscus">{s.msg}</p>;
+  if (s.state === "error") return <p role="alert" className="mt-3 text-sm text-flag">{s.msg}</p>;
   return null;
 }
 
@@ -36,7 +36,7 @@ export function WaitlistForm({ id = "waitlist" }: { id?: string }) {
   const [s, set] = useState<Status>({ state: "idle" });
   if (s.state === "done")
     return (
-      <p role="status" className="rounded-xl bg-green-pale p-5 text-ink">
+      <p role="status" className="card !border-lake-light/40 bg-lake-pale p-5 text-ink">
         You&apos;re on the list. We&apos;ll email you when 2027 dates open. Thank you!
       </p>
     );
@@ -60,7 +60,7 @@ export function WaitlistForm({ id = "waitlist" }: { id?: string }) {
         <input id={`${id}-name`} name="name" autoComplete="given-name" className={input} maxLength={120} />
       </div>
       <div>
-        <label htmlFor={`${id}-email`} className={label}>Email <span className="text-hibiscus">*</span></label>
+        <label htmlFor={`${id}-email`} className={label}>Email <span className="text-flag">*</span></label>
         <input id={`${id}-email`} name="email" type="email" required autoComplete="email" className={input} maxLength={200} />
       </div>
       <div className="sm:col-span-2">
@@ -72,7 +72,7 @@ export function WaitlistForm({ id = "waitlist" }: { id?: string }) {
         </select>
       </div>
       <div className="sm:col-span-2">
-        <button type="submit" className="btn btn-lantern w-full sm:w-auto" disabled={s.state === "sending"}>
+        <button type="submit" className="btn btn-gold w-full sm:w-auto" disabled={s.state === "sending"}>
           {s.state === "sending" ? "Joining…" : "Join the waitlist"}
         </button>
         <p className="mt-2 text-xs text-ink-soft">One or two emails before opening. No spam, unsubscribe any time.</p>
@@ -87,7 +87,7 @@ export function ContactForm({ kind = "contact" }: { kind?: "contact" | "list_pro
   const id = kind;
   if (s.state === "done")
     return (
-      <p role="status" className="rounded-xl bg-green-pale p-5 text-ink">
+      <p role="status" className="card !border-lake-light/40 bg-lake-pale p-5 text-ink">
         Thanks! Your message is in. We&apos;ll get back to you by email soon.
       </p>
     );
@@ -108,11 +108,11 @@ export function ContactForm({ kind = "contact" }: { kind?: "contact" | "list_pro
       <Honeypot />
       <input type="hidden" name="kind" value={kind} />
       <div>
-        <label htmlFor={`${id}-name`} className={label}>Name <span className="text-hibiscus">*</span></label>
+        <label htmlFor={`${id}-name`} className={label}>Name <span className="text-flag">*</span></label>
         <input id={`${id}-name`} name="name" required autoComplete="name" className={input} maxLength={120} />
       </div>
       <div>
-        <label htmlFor={`${id}-email`} className={label}>Email <span className="text-hibiscus">*</span></label>
+        <label htmlFor={`${id}-email`} className={label}>Email <span className="text-flag">*</span></label>
         <input id={`${id}-email`} name="email" type="email" required autoComplete="email" className={input} maxLength={200} />
       </div>
       <div>
@@ -134,7 +134,7 @@ export function ContactForm({ kind = "contact" }: { kind?: "contact" | "list_pro
         <textarea id={`${id}-msg`} name="message" rows={5} className={input} maxLength={4000} />
       </div>
       <div className="sm:col-span-2">
-        <button type="submit" className="btn btn-lantern w-full sm:w-auto" disabled={s.state === "sending"}>
+        <button type="submit" className="btn btn-gold w-full sm:w-auto" disabled={s.state === "sending"}>
           {s.state === "sending" ? "Sending…" : kind === "list_property" ? "Send property details" : "Send message"}
         </button>
         <Result s={s} />

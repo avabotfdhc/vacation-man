@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 
 const nav = [
@@ -9,28 +12,80 @@ const nav = [
 ];
 
 export function Header() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="bg-night text-fog">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
-        <Link href="/" prefetch={false} className="flex items-center gap-3 no-underline">
-          <Logo size={48} priority />
-          <span className="leading-tight">
-            <span className="display block text-xl text-fog">Vacation Man</span>
-            <span className="block text-xs uppercase tracking-[0.16em] text-lantern">Northern Michigan</span>
-          </span>
+    <header className="site-header" data-scrolled={scrolled || open ? "true" : "false"}>
+      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <Link href="/" prefetch={false} className="min-w-0 no-underline">
+          <Logo size={44} priority light />
         </Link>
-        <nav aria-label="Main" className="w-full sm:w-auto">
-          <ul className="flex flex-wrap gap-x-5 text-[0.95rem]">
+
+        <nav aria-label="Main" className="hidden md:block">
+          <ul className="flex items-center gap-7 text-[0.95rem]">
             {nav.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} prefetch={false} className="inline-block py-2 text-fog/90 no-underline hover:text-lantern">
+                <Link
+                  href={n.href}
+                  prefetch={false}
+                  className="inline-flex items-center border-b border-transparent py-2 text-fog/85 no-underline transition hover:border-gold hover:text-fog"
+                >
                   {n.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
+
+        <div className="hidden md:block">
+          <Link href="/#waitlist" className="btn btn-gold !px-5 !py-3 !text-sm">
+            Join the waitlist
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          className="-mr-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-fog md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+        </button>
       </div>
+
+      {open && (
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-fog/10 bg-night px-4 pb-6 md:hidden">
+          <ul className="flex flex-col pt-2">
+            {nav.map((n) => (
+              <li key={n.href}>
+                <Link
+                  href={n.href}
+                  prefetch={false}
+                  onClick={() => setOpen(false)}
+                  className="block py-3 text-[1.05rem] text-fog/90 no-underline"
+                >
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/#waitlist" onClick={() => setOpen(false)} className="btn btn-gold mt-3 w-full">
+            Join the waitlist
+          </Link>
+        </nav>
+      )}
     </header>
   );
 }

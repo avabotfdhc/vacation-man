@@ -18,9 +18,15 @@ export default function ListYourProperty() {
       <PageHead
         eyebrow="For property owners"
         title="List your Northern Michigan property with us"
-        intro={<p>Have a cabin or lake home that sits empty part of the year? Tell us about it. It&apos;s free to reach out and there&apos;s no obligation.</p>}
+        crumbs={[{ name: "Home", href: "/" }, { name: "List your property" }]}
+        intro={
+          <p>
+            Have a cabin or lake home that sits empty part of the year? Tell us about it. It&apos;s free to reach out and
+            there&apos;s no obligation.
+          </p>
+        }
       />
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-12 sm:px-6 md:grid-cols-[1fr_1.3fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-16 sm:px-6 md:grid-cols-[1fr_1.3fr]">
         <div className="space-y-4 text-ink-soft">
           <h2 className="text-ink">How it works</h2>
           <ol className="list-decimal space-y-2 pl-5">
@@ -29,18 +35,25 @@ export default function ListYourProperty() {
             <li>If it is, we plan the listing, cleaning and guest care together before anything goes live.</li>
           </ol>
         </div>
-        <div className="rounded-3xl bg-paper p-6 ring-1 ring-fog-deep sm:p-8">
+        <div className="card p-6 sm:p-8">
           <h2 className="text-2xl">Tell us about your property</h2>
           <div className="mt-5">
             <ContactForm kind="list_property" />
           </div>
         </div>
       </div>
-      <section className="mx-auto max-w-3xl px-4 pt-14 sm:px-6" aria-labelledby="owner-faq">
+      <section className="mx-auto max-w-3xl px-4 pt-16 sm:px-6" aria-labelledby="owner-faq">
         <h2 id="owner-faq">Owner questions</h2>
-        <div className="mt-6"><Faq items={ownerFaqs} /></div>
+        <div className="mt-6">
+          <Faq items={ownerFaqs} />
+        </div>
       </section>
-      <JsonLd data={[faqLd(ownerFaqs), breadcrumbLd([{ name: "Home", path: "/" }, { name: "List your property", path: "/list-your-property" }])]} />
+      <JsonLd
+        data={[
+          faqLd(ownerFaqs),
+          breadcrumbLd([{ name: "Home", path: "/" }, { name: "List your property", path: "/list-your-property" }]),
+        ]}
+      />
     </>
   );
 }

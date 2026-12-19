@@ -18,30 +18,39 @@ export default function Properties() {
       <PageHead
         eyebrow="Properties"
         title="Our Northern Michigan vacation rentals"
+        crumbs={[{ name: "Home", href: "/" }, { name: "Properties" }]}
         intro={<p>One property under construction, more on the way. Here&apos;s where you&apos;ll be able to stay.</p>}
       />
-      <div className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
         <CabinsCard headingLevel={2} />
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl bg-paper p-6 ring-1 ring-fog-deep">
+          <div className="card p-6">
             <h3>Where it is</h3>
             <p className="mt-2 text-ink-soft">
-              {cabins.venue}, {cabins.address.street}, {cabins.address.city}, {cabins.address.region} {cabins.address.postalCode}.
-              On M-115 in Clare County, near Clare, Farwell, Mt. Pleasant and Houghton Lake.
+              {cabins.venue}, {cabins.address.street}, {cabins.address.city}, {cabins.address.region}{" "}
+              {cabins.address.postalCode}. On M-115 in Clare County, near Clare, Farwell, Mt. Pleasant and Houghton Lake.
             </p>
           </div>
-          <div className="rounded-2xl bg-paper p-6 ring-1 ring-fog-deep">
+          <div className="card p-6">
             <h3>How to book</h3>
             <p className="mt-2 text-ink-soft">
-              Bookings will be on Airbnb once the cabins open in 2027. Full details, cabin plans and the area guide are on{" "}
-              <a href={cabins.url}>cabinsonthegreen.com</a>.
+              Bookings will be on Airbnb once the cabins open in 2027. Full details, cabin plans and the area guide are
+              on{" "}
+              <a href={cabins.url} className="link-rule">
+                cabinsonthegreen.com
+              </a>
+              .
             </p>
           </div>
         </div>
-        <section className="mt-12 rounded-3xl border border-dashed border-forest/40 bg-green-pale/60 p-7 sm:p-10" aria-labelledby="next">
+        <section
+          className="mt-12 card !rounded-3xl border-dashed !border-timber/35 bg-timber-light/15 p-7 sm:p-10"
+          aria-labelledby="next"
+        >
           <h2 id="next">More rentals coming to Northern Michigan</h2>
           <p className="mt-3 max-w-2xl text-ink-soft">
-            We&apos;re planning more cabins and lake homes across Northern Michigan. Join the list to hear about them first.
+            We&apos;re planning more cabins and lake homes across Northern Michigan. Join the list to hear about them
+            first.
           </p>
           <div className="mt-6 max-w-2xl">
             <WaitlistForm id="props-waitlist" />
