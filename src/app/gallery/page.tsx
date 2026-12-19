@@ -70,7 +70,18 @@ export default function Gallery() {
           page.
         </p>
       </div>
-      <Lightbox items={shown.map(({ id, src, alt, caption, credit, source, rendering }) => ({ id, src, alt, caption, credit, source, rendering }))} />
+      {/* Only what the viewer needs: no blur placeholders, so the page's client payload stays small. */}
+      <Lightbox
+        items={shown.map(({ id, src, alt, caption, credit, source, rendering }) => ({
+          id,
+          src: { src: src.src, width: src.width, height: src.height },
+          alt,
+          caption,
+          credit,
+          source,
+          rendering,
+        }))}
+      />
       <JsonLd
         data={pageGraph({
           ...PAGE,

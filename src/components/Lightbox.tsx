@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 export type LightboxItem = {
   id: string;
-  src: StaticImageData;
+  src: Pick<StaticImageData, "src" | "width" | "height">;
   alt: string;
   caption: string;
   credit: { name: string; url: string };

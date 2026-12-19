@@ -14,7 +14,7 @@ export function GalleryGrid({ items, eagerFirst = 0 }: { items: Photo[]; eagerFi
             <button
               type="button"
               data-lightbox={p.id}
-              className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden"
+              className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-lake-pale"
               aria-label={`View larger: ${p.caption}`}
             >
               <SiteImage

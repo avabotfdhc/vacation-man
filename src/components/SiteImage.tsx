@@ -46,7 +46,8 @@ export function SiteImage({ layout, priority = false, eager = false, displayWidt
       width={width}
       sizes={sizes}
       quality={quality ?? (layout === "inline" || layout === "lightbox" ? 75 : 60)}
-      placeholder={placeholder ?? (isStatic && layout !== "fixed" ? "blur" : "empty")}
+      // Grid tiles skip blur placeholders (dozens per page bloat the HTML); their tile has a tinted background instead.
+      placeholder={placeholder ?? (isStatic && layout !== "fixed" && layout !== "grid" ? "blur" : "empty")}
       decoding="async"
       {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : { loading: eager ? ("eager" as const) : ("lazy" as const) })}
     />
