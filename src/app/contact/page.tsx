@@ -2,14 +2,15 @@ import { cabins, site } from "@/config/site";
 import { ContactForm } from "@/components/Forms";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHead } from "@/components/PageHead";
-import { breadcrumbLd, pageMeta } from "@/lib/seo";
+import { pageGraph, pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({
+const PAGE = {
   title: "Contact Vacation Man LLC",
   description:
     "Questions about Cabins on the Green or Vacation Man rentals in Northern Michigan? Send us a message and we'll reply by email.",
   path: "/contact",
-});
+};
+export const metadata = pageMeta(PAGE);
 
 export default function Contact() {
   return (
@@ -49,7 +50,7 @@ export default function Contact() {
           </div>
         </div>
       </div>
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
+      <JsonLd data={pageGraph({ ...PAGE, type: "ContactPage", about: "organization", crumbs: [{ name: "Home", path: "/" }, { name: "Contact", path: PAGE.path }] })} />
     </>
   );
 }

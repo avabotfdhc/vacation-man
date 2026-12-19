@@ -26,10 +26,10 @@ export function Header() {
     <header className="site-header" data-scrolled={scrolled || open ? "true" : "false"}>
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" prefetch={false} className="min-w-0 no-underline">
-          <Logo size={44} priority light />
+          <Logo size={44} light />
         </Link>
 
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-7 text-[0.95rem]">
             {nav.map((n) => (
               <li key={n.href}>
@@ -45,7 +45,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Link href="/#waitlist" className="btn btn-gold !px-5 !py-3 !text-sm">
             Join the waitlist
           </Link>
@@ -53,7 +53,7 @@ export function Header() {
 
         <button
           type="button"
-          className="-mr-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-fog md:hidden"
+          className="-mr-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-fog lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -66,7 +66,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-fog/10 bg-night px-4 pb-6 md:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-fog/10 bg-night px-4 pb-6 lg:hidden">
           <ul className="flex flex-col pt-2">
             {nav.map((n) => (
               <li key={n.href}>

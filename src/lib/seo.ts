@@ -28,19 +28,12 @@ const postal = (a: { street: string; city: string; region: string; postalCode: s
   addressCountry: a.country,
 });
 
-const cabinsBrand = {
-  "@type": ["Organization", "Brand"],
-  "@id": cabinsId,
-  name: cabins.name,
-  url: cabins.url,
-  description: cabins.summary,
-  parentOrganization: { "@id": organizationId },
-};
+const pageId = (path: string, frag: string) => `${absolute(path)}#${frag}`;
 
-export function organizationLd() {
+/** Vacation Man LLC: the parent company. */
+function organizationNode() {
   const sameAs = [...site.altUrls, site.social.facebook, site.social.instagram].filter(Boolean);
   return {
-    "@context": "https://schema.org",
     "@type": "Organization",
     "@id": organizationId,
     name: site.legalName,
@@ -49,51 +42,72 @@ export function organizationLd() {
     slogan: site.tagline,
     description: site.description,
     url: site.url,
-    logo: { "@type": "ImageObject", url: absolute("/logo-512.png"), width: 512, height: 512 },
-    image: absolute("/logo-512.png"),
+    logo: { "@type": "ImageObject", "@id": `${site.url}/#logo`, url: absolute("/logo-512.png"), contentUrl: absolute("/logo-512.png"), width: 512, height: 512, caption: site.legalName },
+    image: { "@id": `${site.url}/#logo` },
     email: site.email,
     ...(site.phone ? { telephone: site.phone } : {}),
     foundingDate: String(site.foundingYear),
     address: postal(site.address),
+    location: { "@id": cabinsLodgingId },
     areaServed: [
-      { "@type": "State", name: "Michigan" },
       { "@type": "AdministrativeArea", name: "Northern Michigan" },
       { "@type": "AdministrativeArea", name: "Clare County, Michigan" },
       { "@type": "City", name: "Lake, Michigan" },
+      { "@type": "State", name: "Michigan" },
     ],
-    knowsAbout: ["Vacation rentals", "Cabin rentals", "Short-term rental management", "Northern Michigan travel"],
+    knowsAbout: ["Vacation rentals", "Cabin rentals", "Short-term rental management", "Northern Michigan travel", "Clare County, Michigan"],
     brand: { "@id": cabinsId },
-    subOrganization: cabinsBrand,
+    subOrganization: { "@id": cabinsId },
     owns: { "@id": cabinsLodgingId },
     ...(sameAs.length ? { sameAs } : {}),
   };
 }
 
-export function cabinsLodgingLd() {
+/** Cabins on the Green as a brand/organization of Vacation Man; same @id that cabinsonthegreen.com uses. */
+function cabinsOrgNode() {
   return {
-    "@context": "https://schema.org",
-    "@type": "LodgingBusiness",
-    "@id": cabinsLodgingId,
+    "@type": ["Organization", "Brand"],
+    "@id": cabinsId,
     name: cabins.name,
     url: cabins.url,
-    description: `${cabins.summary} Opening ${cabins.opening}.`,
-    address: postal(cabins.address),
-    geo: { "@type": "GeoCoordinates", latitude: cabins.geo.lat, longitude: cabins.geo.lng },
-    containedInPlace: { "@type": "Place", name: cabins.venue, address: postal(cabins.address) },
+    description: cabins.summary,
     parentOrganization: { "@id": organizationId },
-    brand: { "@id": cabinsId },
-    numberOfRooms: "2–3 bedrooms per cabin",
-    amenityFeature: [
-      { "@type": "LocationFeatureSpecification", name: "Two full bathrooms in every cabin", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Full kitchen", value: true },
-      { "@type": "LocationFeatureSpecification", name: "On-site 9-hole golf, mini golf and disc golf", value: true },
-    ],
+    sameAs: [cabins.url],
   };
 }
 
-export function websiteLd() {
+/** The resort itself; same @id and types that cabinsonthegreen.com publishes. No prices, ratings or phone. */
+function cabinsLodgingNode() {
   return {
-    "@context": "https://schema.org",
+    "@type": ["LodgingBusiness", "Resort"],
+    "@id": cabinsLodgingId,
+    name: cabins.name,
+    url: cabins.url,
+    description: `${cabins.summary} Opening ${cabins.opening}. Bookings through Airbnb.`,
+    address: postal(cabins.address),
+    geo: { "@type": "GeoCoordinates", latitude: cabins.geo.lat, longitude: cabins.geo.lng },
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      `${cabins.venue}, ${cabins.address.street}, ${cabins.address.city}, ${cabins.address.region} ${cabins.address.postalCode}`
+    )}`,
+    containedInPlace: { "@type": "Place", name: cabins.venue, address: postal(cabins.address) },
+    parentOrganization: { "@id": organizationId },
+    brand: { "@id": cabinsId },
+    currenciesAccepted: "USD",
+    availableLanguage: "English",
+    amenityFeature: [
+      "2- and 3-bedroom cabins",
+      "Two full bathrooms in every cabin",
+      "Full kitchen in every cabin",
+      "9-hole golf course on site",
+      "Two mini golf courses on site",
+      "Disc golf course on site",
+    ].map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
+    areaServed: ["Clare County, Michigan", "Northern Michigan"],
+  };
+}
+
+function websiteNode() {
+  return {
     "@type": "WebSite",
     "@id": websiteId,
     name: site.legalName,
@@ -102,21 +116,68 @@ export function websiteLd() {
     description: site.description,
     inLanguage: "en-US",
     publisher: { "@id": organizationId },
+    about: { "@id": organizationId },
   };
 }
 
-export function faqLd(faqs: { q: string; a: string }[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
-}
+type Crumb = { name: string; path: string };
+type Faq = { q: string; a: string };
 
-export function breadcrumbLd(items: { name: string; path: string }[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: absolute(it.path) })),
-  };
+/**
+ * One JSON-LD @graph per page: Organization, Cabins on the Green (brand + resort), WebSite, this WebPage,
+ * plus a BreadcrumbList on inner pages and an FAQPage when the page shows an FAQ (same text as on screen).
+ */
+export function pageGraph(opts: {
+  title: string;
+  description: string;
+  path: string;
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  crumbs?: Crumb[];
+  faqs?: Faq[];
+  about?: "organization" | "cabins";
+}) {
+  const url = absolute(opts.path);
+  const webpageId = pageId(opts.path, "webpage");
+  const breadcrumbId = pageId(opts.path, "breadcrumb");
+  const faqId = pageId(opts.path, "faq");
+  const aboutId = opts.about === "cabins" ? cabinsLodgingId : organizationId;
+  const graph: object[] = [
+    organizationNode(),
+    cabinsOrgNode(),
+    cabinsLodgingNode(),
+    websiteNode(),
+    {
+      "@type": opts.type ?? "WebPage",
+      "@id": webpageId,
+      url,
+      name: opts.title,
+      description: opts.description,
+      inLanguage: "en-US",
+      isPartOf: { "@id": websiteId },
+      about: { "@id": aboutId },
+      ...(opts.about === "cabins" ? { mainEntity: { "@id": cabinsLodgingId } } : {}),
+      publisher: { "@id": organizationId },
+      primaryImageOfPage: { "@id": `${site.url}/#logo` },
+      ...(opts.crumbs ? { breadcrumb: { "@id": breadcrumbId } } : {}),
+      ...(opts.faqs ? { hasPart: { "@id": faqId } } : {}),
+    },
+  ];
+  if (opts.crumbs) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      "@id": breadcrumbId,
+      itemListElement: opts.crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: absolute(c.path) })),
+    });
+  }
+  if (opts.faqs) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": faqId,
+      url,
+      isPartOf: { "@id": webpageId },
+      about: { "@id": aboutId },
+      mainEntity: opts.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    });
+  }
+  return { "@context": "https://schema.org", "@graph": graph };
 }

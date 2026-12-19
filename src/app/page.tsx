@@ -6,22 +6,23 @@ import { JsonLd } from "@/components/JsonLd";
 import { LogoBadge } from "@/components/Logo";
 import { WaitlistForm } from "@/components/Forms";
 import { homeFaqs } from "@/lib/content";
-import { cabinsLodgingLd, faqLd, pageMeta } from "@/lib/seo";
+import { pageGraph, pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({
+const PAGE = {
   title: "Vacation Man LLC | Vacation Rentals in Northern Michigan",
   absoluteTitle: true,
   description:
     "Vacation Man LLC runs vacation rentals in Northern Michigan. Cabins on the Green opens in 2027 in Lake, MI (Clare County): 2- and 3-bedroom cabins with 2 full baths. Join the waitlist.",
   path: "/",
-});
+};
+export const metadata = pageMeta(PAGE);
 
 export default function Home() {
   return (
     <>
       {/* Hero: badge full and proud, editorial dark banner in Vacation Man's own lake-teal. */}
       <section className="hero-immersive !min-h-0 !items-center bg-night pb-16 pt-28 sm:pb-20 sm:pt-32">
-        <div className="relative z-[1] mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 md:grid-cols-[1.35fr_1fr] md:gap-10">
+        <div className="relative z-[2] mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 md:grid-cols-[1.35fr_1fr] md:gap-10">
           <div className="hero-rise">
             <p className="eyebrow text-gold">{site.legalName}</p>
             <h1 className="mt-3 text-fog">Vacation Rentals in Northern Michigan</h1>
@@ -45,8 +46,10 @@ export default function Home() {
               County, MI
             </p>
           </div>
-          <div className="mx-auto w-48 sm:w-64 md:w-full md:max-w-sm">
-            <LogoBadge size={420} priority withSurface className="w-full" />
+          <div className="mx-auto w-full max-w-[15rem] sm:max-w-[18rem] md:max-w-sm">
+            <div className="rounded-[2rem] bg-white p-3 shadow-2xl shadow-black/40 ring-1 ring-white/20 sm:p-4">
+              <LogoBadge size={420} priority fluid />
+            </div>
           </div>
         </div>
       </section>
@@ -70,6 +73,25 @@ export default function Home() {
             Michigan after {cabins.name} opens. Waitlist members hear about them first.
           </p>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6" aria-labelledby="glance">
+        <h2 id="glance">Vacation Man at a glance</h2>
+        <dl className="mt-8 grid gap-px overflow-hidden rounded-3xl border border-fog-deep bg-fog-deep sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ["Who we are", `${site.legalName}, a Northern Michigan vacation rental company.`],
+            ["First property", `${cabins.name}: new 2- and 3-bedroom cabins, each with 2 full baths and a full kitchen.`],
+            ["Where", `${cabins.venue}, ${cabins.address.street}, ${cabins.address.city}, ${cabins.address.region} ${cabins.address.postalCode} (Clare County).`],
+            ["Opening", `${cabins.opening}. The cabins are being built now.`],
+            ["How to book", "Through Airbnb. Listings go live closer to opening; join the waitlist to hear first."],
+            ["Contact", `Email ${site.email} or use the contact form.`],
+          ].map(([t, d]) => (
+            <div key={t} className="bg-paper p-6">
+              <dt className="eyebrow text-lake">{t}</dt>
+              <dd className="mt-2 text-ink">{d}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6" aria-labelledby="why">
@@ -118,14 +140,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 py-20 sm:px-6" aria-labelledby="faq">
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6" aria-labelledby="faq">
         <h2 id="faq">Questions</h2>
-        <div className="mt-6">
+        <div className="mt-6 max-w-3xl">
           <Faq items={homeFaqs} />
         </div>
       </section>
 
-      <JsonLd data={[faqLd(homeFaqs), cabinsLodgingLd()]} />
+      <JsonLd data={pageGraph({ ...PAGE, faqs: homeFaqs })} />
     </>
   );
 }

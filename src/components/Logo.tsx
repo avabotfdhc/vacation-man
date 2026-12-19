@@ -15,8 +15,11 @@ export function LogoBadge({
   size = 44,
   priority = false,
   withSurface = false,
+  fluid = false,
   className = "",
 }: {
+  /** Scale to the parent's width (hero use) instead of a fixed pixel size. */
+  fluid?: boolean;
   size?: number;
   priority?: boolean;
   withSurface?: boolean;
@@ -28,9 +31,10 @@ export function LogoBadge({
       alt="Vacation Man badge: a polar bear in a bucket hat and hibiscus shirt holding a brass key, with Lake Woods sign and a Northern Michigan sunset behind him"
       width={512}
       height={512}
-      priority={priority}
-      className={`h-auto object-contain ${className || "w-full"}`}
-      style={{ width: size, height: size }}
+      {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
+      sizes={fluid ? "(min-width: 768px) 360px, (min-width: 640px) 256px, 216px" : `${size}px`}
+      className={`object-contain ${fluid ? "block h-auto w-full" : ""} ${withSurface ? "rounded-full" : ""} ${className}`}
+      style={fluid ? undefined : { width: size, height: size }}
     />
   );
 

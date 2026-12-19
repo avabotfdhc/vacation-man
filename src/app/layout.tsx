@@ -5,8 +5,6 @@ import "./globals.css";
 import { site } from "@/config/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { JsonLd } from "@/components/JsonLd";
-import { organizationLd, websiteLd } from "@/lib/seo";
 
 // Variable Fraunces with its optical-size axis: light and fine at headline sizes, sturdy when small.
 const fraunces = Fraunces({
@@ -71,7 +69,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
-        <JsonLd data={[organizationLd(), websiteLd()]} />
         <Analytics />
       </body>
     </html>

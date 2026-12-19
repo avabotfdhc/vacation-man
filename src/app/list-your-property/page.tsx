@@ -3,14 +3,15 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHead } from "@/components/PageHead";
 import { ownerFaqs } from "@/lib/content";
-import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
+import { pageGraph, pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({
+const PAGE = {
   title: "List Your Northern Michigan Property With Us",
   description:
     "Own a cabin, cottage or lake home in Northern Michigan or Clare County? Tell Vacation Man LLC about it. Free, no-obligation conversation about renting it to vacation guests.",
   path: "/list-your-property",
-});
+};
+export const metadata = pageMeta(PAGE);
 
 export default function ListYourProperty() {
   return (
@@ -48,12 +49,7 @@ export default function ListYourProperty() {
           <Faq items={ownerFaqs} />
         </div>
       </section>
-      <JsonLd
-        data={[
-          faqLd(ownerFaqs),
-          breadcrumbLd([{ name: "Home", path: "/" }, { name: "List your property", path: "/list-your-property" }]),
-        ]}
-      />
+      <JsonLd data={pageGraph({ ...PAGE, type: "WebPage", about: "organization", crumbs: [{ name: "Home", path: "/" }, { name: "List your property", path: PAGE.path }], faqs: ownerFaqs })} />
     </>
   );
 }

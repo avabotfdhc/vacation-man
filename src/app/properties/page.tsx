@@ -3,14 +3,15 @@ import { CabinsCard } from "@/components/CabinsCard";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHead } from "@/components/PageHead";
 import { WaitlistForm } from "@/components/Forms";
-import { breadcrumbLd, cabinsLodgingLd, pageMeta } from "@/lib/seo";
+import { pageGraph, pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({
+const PAGE = {
   title: "Our Northern Michigan Vacation Rentals",
   description:
     "Vacation rentals by Vacation Man LLC. Cabins on the Green in Lake, MI (Clare County) opens in 2027 with 2- and 3-bedroom cabins and 2 full baths each. More Northern Michigan rentals coming.",
   path: "/properties",
-});
+};
+export const metadata = pageMeta(PAGE);
 
 export default function Properties() {
   return (
@@ -57,7 +58,7 @@ export default function Properties() {
           </div>
         </section>
       </div>
-      <JsonLd data={[cabinsLodgingLd(), breadcrumbLd([{ name: "Home", path: "/" }, { name: "Properties", path: "/properties" }])]} />
+      <JsonLd data={pageGraph({ ...PAGE, type: "CollectionPage", about: "cabins", crumbs: [{ name: "Home", path: "/" }, { name: "Properties", path: PAGE.path }] })} />
     </>
   );
 }

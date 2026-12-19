@@ -3,14 +3,15 @@ import { cabins, site } from "@/config/site";
 import { JsonLd } from "@/components/JsonLd";
 import { LogoBadge } from "@/components/Logo";
 import { PageHead } from "@/components/PageHead";
-import { breadcrumbLd, pageMeta } from "@/lib/seo";
+import { pageGraph, pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({
+const PAGE = {
   title: "About Vacation Man LLC",
   description:
     "Vacation Man LLC is a Northern Michigan vacation rental company based in Lake, MI. We own and run Cabins on the Green, opening 2027, and are adding more rentals up north.",
   path: "/about",
-});
+};
+export const metadata = pageMeta(PAGE);
 
 export default function About() {
   return (
@@ -56,10 +57,12 @@ export default function About() {
           </p>
         </div>
         <div className="mx-auto w-56 md:w-full md:max-w-xs">
-          <LogoBadge size={320} withSurface className="w-full" />
+          <div className="mx-auto w-full max-w-xs rounded-[2rem] bg-white p-3 shadow-xl ring-1 ring-fog-deep sm:p-4">
+            <LogoBadge size={320} fluid />
+          </div>
         </div>
       </div>
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
+      <JsonLd data={pageGraph({ ...PAGE, type: "AboutPage", about: "organization", crumbs: [{ name: "Home", path: "/" }, { name: "About", path: PAGE.path }] })} />
     </>
   );
 }

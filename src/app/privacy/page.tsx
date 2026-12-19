@@ -1,12 +1,14 @@
 import { site } from "@/config/site";
 import { PageHead } from "@/components/PageHead";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageGraph, pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({
+const PAGE = {
   title: "Privacy Policy",
   description: "How Vacation Man LLC handles the information you send through thevacationman.com.",
   path: "/privacy",
-});
+};
+export const metadata = pageMeta(PAGE);
 
 export default function Privacy() {
   return (
@@ -31,6 +33,7 @@ export default function Privacy() {
           .
         </p>
       </div>
+      <JsonLd data={pageGraph({ ...PAGE, type: "WebPage", about: "organization", crumbs: [{ name: "Home", path: "/" }, { name: "Privacy", path: PAGE.path }] })} />
     </>
   );
 }

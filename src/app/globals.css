@@ -58,6 +58,7 @@
   --font-sans-body: var(--font-body);
 }
 
+@layer base {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 1rem);
@@ -125,6 +126,9 @@ a {
   max-width: 62ch;
 }
 
+}
+
+@layer components {
 /* Buttons: one warm, lit primary; everything else stays quiet. */
 .btn {
   display: inline-flex;
@@ -417,6 +421,8 @@ details[open] .chev {
 }
 .chev {
   transition: transform 180ms ease;
+}
+
 }
 
 @media (prefers-reduced-motion: reduce) {

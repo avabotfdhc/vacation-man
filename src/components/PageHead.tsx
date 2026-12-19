@@ -26,7 +26,7 @@ export function PageHead({
         <LakeScene className="absolute inset-0 h-full w-full opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-t from-night via-night/85 to-night/40" />
       </div>
-      <div className="relative z-[1] mx-auto max-w-6xl px-4 pb-10 pt-28 sm:px-6 sm:pb-12 sm:pt-32">
+      <div className="relative z-[2] mx-auto max-w-6xl px-4 pb-10 pt-28 sm:px-6 sm:pb-12 sm:pt-32">
         {crumbs && crumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-4 text-sm text-fog/70">
             {crumbs.map((c, i) => (
