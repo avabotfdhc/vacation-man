@@ -289,8 +289,7 @@ body:has(.hero-immersive) .site-header:not([data-scrolled="true"]) {
   position: absolute;
   inset: 0;
   z-index: 0;
-  animation: hero-pan 26s ease-in-out 600ms both;
-  transform-origin: 58% 46%;
+
 }
 @keyframes hero-pan {
   from { transform: scale(1.09); }

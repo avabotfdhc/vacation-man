@@ -23,9 +23,9 @@ export default function BlogIndex() {
       />
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((p) => (
+          {posts.map((p, i) => (
             <li key={p.slug} className="relative">
-              <PostCard post={p} heroPhotoId={p.heroPhotoId} />
+              <PostCard post={p} heroPhotoId={p.heroPhotoId} headingLevel={2} eager={i === 0} />
             </li>
           ))}
         </ul>

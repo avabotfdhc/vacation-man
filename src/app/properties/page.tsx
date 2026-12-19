@@ -23,7 +23,7 @@ export default function Properties() {
         intro={<p>One property under construction, more on the way. Here&apos;s where you&apos;ll be able to stay.</p>}
       />
       <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
-        <CabinsCard headingLevel={2} />
+        <CabinsCard headingLevel={2} priority />
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <div className="card p-6">
             <h3>Where it is</h3>

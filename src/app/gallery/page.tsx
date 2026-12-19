@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GalleryGrid } from "@/components/GalleryGrid";
+import { Lightbox } from "@/components/Lightbox";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHead } from "@/components/PageHead";
 import { allPhotos, type Photo, type PhotoCategory } from "@/content/photos";
@@ -46,12 +47,12 @@ export default function Gallery() {
             </a>
           ))}
         </nav>
-        {groups.map((g) => (
+        {groups.map((g, gi) => (
           <section key={g.key} id={g.key} className="scroll-mt-24 pt-14" aria-labelledby={`${g.key}-h`}>
             <h2 id={`${g.key}-h`}>{g.title}</h2>
             <p className="mt-2 text-ink-soft">{g.blurb}</p>
             <div className="mt-6">
-              <GalleryGrid items={g.photos} />
+              <GalleryGrid items={g.photos} eagerFirst={gi === 0 ? 1 : 0} />
             </div>
           </section>
         ))}
@@ -63,6 +64,7 @@ export default function Gallery() {
           page.
         </p>
       </div>
+      <Lightbox items={shown.map(({ id, src, alt, caption, credit, source, rendering }) => ({ id, src, alt, caption, credit, source, rendering }))} />
       <JsonLd
         data={pageGraph({
           ...PAGE,

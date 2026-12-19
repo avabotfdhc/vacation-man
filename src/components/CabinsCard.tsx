@@ -3,7 +3,7 @@ import { cabins } from "@/config/site";
 import { renderings } from "@/content/photos";
 
 /** Feature card for Cabins on the Green: bright white card, rendering on the side, links out. */
-export function CabinsCard({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
+export function CabinsCard({ headingLevel = 3, priority = false }: { headingLevel?: 2 | 3; priority?: boolean }) {
   const H = headingLevel === 2 ? "h2" : "h3";
   const img = renderings[0];
   return (
@@ -49,6 +49,7 @@ export function CabinsCard({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
             fill
             sizes="(min-width: 1152px) 520px, (min-width: 768px) 45vw, 100vw"
             placeholder="blur"
+            {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
             className="object-cover"
           />
           <figcaption className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-ink">
