@@ -24,7 +24,13 @@ const sections: { key: PhotoCategory; title: string; blurb: string }[] = [
 ];
 
 export default function Gallery() {
-  const groups = sections.map((s) => ({ ...s, photos: allPhotos.filter((p) => p.category === s.key) })).filter((g) => g.photos.length);
+  const groups = sections
+    .map((s) => ({
+      ...s,
+      // Summer photos first; fall-color shots go to the end of each section.
+      photos: allPhotos.filter((p) => p.category === s.key).sort((a, b) => Number(a.season === "autumn") - Number(b.season === "autumn")),
+    }))
+    .filter((g) => g.photos.length);
   const shown: Photo[] = groups.flatMap((g) => g.photos);
   return (
     <>

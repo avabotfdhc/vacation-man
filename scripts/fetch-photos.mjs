@@ -29,7 +29,7 @@ const data = `export const landscapes: Photo[] = [\n${list
     category: ${esc(p.category)},
     credit: { name: ${esc(p.photographer)}, url: ${esc(p.photographerUrl)} },
     source: { name: "Unsplash", url: ${esc(p.pageUrl)} },
-    license: UNSPLASH_LICENSE,
+    license: UNSPLASH_LICENSE,${p.season ? `\n    season: ${esc(p.season)},` : ""}
   },`,
   )
   .join("\n")}\n];`;

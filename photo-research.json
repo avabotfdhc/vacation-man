@@ -239,7 +239,8 @@
     "width": 4056,
     "height": 3040,
     "heroCandidate": false,
-    "evidence": "Location field: 'Higgins Lake, MI, USA'; description 'Sunset behind a storm at Higgins Lake, Michigan.'"
+    "evidence": "Location field: 'Higgins Lake, MI, USA'; description 'Sunset behind a storm at Higgins Lake, Michigan.'",
+    "season": "autumn"
   },
   {
     "id": "higgins-lake-birch",
@@ -352,7 +353,8 @@
     "width": 4000,
     "height": 2250,
     "heroCandidate": false,
-    "evidence": "Description: 'Tahquamenon Falls in Autumn, part 4' (no location field)"
+    "evidence": "Description: 'Tahquamenon Falls in Autumn, part 4' (no location field)",
+    "season": "autumn"
   },
   {
     "id": "tahquamenon-falls-autumn-5",
@@ -368,7 +370,8 @@
     "width": 4000,
     "height": 2250,
     "heroCandidate": false,
-    "evidence": "Description: 'Tahquamenon Falls in Autumn, part 5' (no location field)"
+    "evidence": "Description: 'Tahquamenon Falls in Autumn, part 5' (no location field)",
+    "season": "autumn"
   },
   {
     "id": "canyon-falls-lanse",
@@ -405,7 +408,7 @@
   },
   {
     "id": "pictured-rocks-spray-falls",
-    "category": "lake-superior",
+    "category": "waterfalls",
     "place": "Spray Falls, Pictured Rocks National Lakeshore, Michigan",
     "caption": "Spray Falls pouring over the cliffs into Lake Superior, Pictured Rocks National Lakeshore, Michigan",
     "photographer": "Brad Switzer",
@@ -433,7 +436,8 @@
     "width": 6192,
     "height": 4128,
     "heroCandidate": false,
-    "evidence": "Location field: 'Pictured Rocks National Lakeshore, Sand Point Rd, Munising, MI, USA'"
+    "evidence": "Location field: 'Pictured Rocks National Lakeshore, Sand Point Rd, Munising, MI, USA'",
+    "season": "autumn"
   },
   {
     "id": "pictured-rocks-cliff",

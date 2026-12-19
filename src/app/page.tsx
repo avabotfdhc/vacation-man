@@ -28,7 +28,7 @@ export default function Home() {
   return (
     <>
       {/* Hero: full-width Lake Michigan photo, navy scrim for legibility, headline and CTAs. */}
-      <section className="hero-immersive pb-16 pt-32 sm:pb-20 sm:pt-36">
+      <section className="hero-immersive min-h-[82svh] pb-24 pt-32 sm:min-h-[min(88svh,48rem)] sm:pb-20 sm:pt-36">
         {heroPhoto && (
           <SiteImage src={heroPhoto.src} alt={heroPhoto.alt} fill layout="hero" priority className="hero-media object-cover" />
         )}
@@ -54,7 +54,7 @@ export default function Home() {
           </div>
         </div>
         {heroPhoto && (
-          <p className="absolute bottom-2 right-3 z-[2] text-[0.7rem] text-white/80">
+          <p className="absolute bottom-2 left-4 right-4 z-[2] text-right text-[0.7rem] leading-snug text-white/80 sm:left-auto">
             {heroPhoto.caption}. Photo:{" "}
             <a href={heroPhoto.credit.url} className="underline">
               {heroPhoto.credit.name}

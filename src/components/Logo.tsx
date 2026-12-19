@@ -32,6 +32,7 @@ export function LogoBadge({
       layout={fluid ? "feature" : "fixed"}
       displayWidth={size}
       priority={priority}
+      eager={!fluid}
       src="/brand/logo-badge.png"
       alt={alt}
       width={512}

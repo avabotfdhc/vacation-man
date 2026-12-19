@@ -57,6 +57,8 @@ export type Photo = {
   source: { name: string; url: string };
   license: { name: string; url: string };
   rendering?: boolean;
+  /** Fall-color shots are listed after summer ones (the site sells summer trips). */
+  season?: "autumn";
 };
 
 const UNSPLASH_LICENSE = { name: "Unsplash License", url: "https://unsplash.com/license" };
@@ -232,6 +234,7 @@ export const landscapes: Photo[] = [
     credit: { name: "Chris Pagan", url: "https://unsplash.com/@chris_pagan" },
     source: { name: "Unsplash", url: "https://unsplash.com/photos/trees-near-sea-Ug-hivl9TVQ" },
     license: UNSPLASH_LICENSE,
+    season: "autumn",
   },
   {
     id: "higgins-lake-birch",
@@ -298,6 +301,7 @@ export const landscapes: Photo[] = [
     credit: { name: "Dillon Austin", url: "https://unsplash.com/@dillonaustin" },
     source: { name: "Unsplash", url: "https://unsplash.com/photos/water-falls-in-the-middle-of-trees-77v4AkZaqDw" },
     license: UNSPLASH_LICENSE,
+    season: "autumn",
   },
   {
     id: "tahquamenon-falls-autumn-5",
@@ -309,6 +313,7 @@ export const landscapes: Photo[] = [
     credit: { name: "Dillon Austin", url: "https://unsplash.com/@dillonaustin" },
     source: { name: "Unsplash", url: "https://unsplash.com/photos/water-falls-in-the-middle-of-the-forest-kv-zrDonCFQ" },
     license: UNSPLASH_LICENSE,
+    season: "autumn",
   },
   {
     id: "canyon-falls-lanse",
@@ -327,7 +332,7 @@ export const landscapes: Photo[] = [
     alt: "Spray Falls pouring over the cliffs into Lake Superior, Pictured Rocks National Lakeshore, Michigan",
     caption: "Spray Falls pouring over the cliffs into Lake Superior, Pictured Rocks National Lakeshore, Michigan",
     place: "Spray Falls, Pictured Rocks National Lakeshore, Michigan",
-    category: "lake-superior",
+    category: "waterfalls",
     credit: { name: "Brad Switzer", url: "https://unsplash.com/@mintchap" },
     source: { name: "Unsplash", url: "https://unsplash.com/photos/pictured-rocks-national-lakeshore-over-a-cliff-XM0znSVNakE" },
     license: UNSPLASH_LICENSE,
@@ -342,6 +347,7 @@ export const landscapes: Photo[] = [
     credit: { name: "Jake Kling", url: "https://unsplash.com/@itsjakekling" },
     source: { name: "Unsplash", url: "https://unsplash.com/photos/rocky-cliff-with-trees-overlooking-blue-water-_L-2qZ4FKZ4" },
     license: UNSPLASH_LICENSE,
+    season: "autumn",
   },
   {
     id: "pictured-rocks-cliff",
