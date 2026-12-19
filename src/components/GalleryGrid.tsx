@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 import type { Photo } from "@/content/photos";
 
 /**
@@ -17,14 +17,12 @@ export function GalleryGrid({ items, eagerFirst = 0 }: { items: Photo[]; eagerFi
               className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden"
               aria-label={`View larger: ${p.caption}`}
             >
-              <Image
+              <SiteImage
                 src={p.src}
                 alt={p.alt}
                 fill
-                sizes="(min-width: 1152px) 368px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
-                placeholder="blur"
-                quality={60}
-                {...(i < eagerFirst ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
+                layout="grid"
+                priority={i < eagerFirst}
                 className="object-cover transition duration-500 group-hover:scale-[1.03]"
               />
               {p.rendering && (

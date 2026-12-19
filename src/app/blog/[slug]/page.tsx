@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Faq } from "@/components/Faq";
@@ -27,7 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: post.description,
     path: `/blog/${post.slug}`,
     article: { publishedTime: post.datePublished },
-    ...(hero ? { image: { url: absolute(hero.src.src), width: hero.src.width, height: hero.src.height, alt: hero.alt } } : {}),
+    // 1200x630 share image generated from the hero photo by scripts/images.mjs (public/og/<id>.jpg).
+    ...(hero ? { image: { url: absolute(`/og/${hero.id}.jpg`), width: 1200, height: 630, alt: hero.alt } } : {}),
   });
 }
 
@@ -65,16 +66,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           {hero && (
             <figure className="mx-auto max-w-5xl px-4 sm:px-6">
               <div className="relative aspect-[16/9] overflow-hidden rounded-3xl bg-lake-pale">
-                <Image
-                  src={hero.src}
-                  alt={hero.alt}
-                  fill
-                  sizes="(min-width: 1088px) 1040px, calc(100vw - 2rem)"
-                  placeholder="blur"
-                  loading="eager"
-                  fetchPriority="high"
-                  className="object-cover"
-                />
+                <SiteImage src={hero.src} alt={hero.alt} fill layout="inline" priority className="object-cover" />
               </div>
               <figcaption className="mt-2 text-sm text-ink-soft">
                 {hero.caption}. Photo:{" "}

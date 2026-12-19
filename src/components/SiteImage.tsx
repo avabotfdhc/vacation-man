@@ -1,0 +1,52 @@
+import Image, { type ImageProps } from "next/image";
+
+/**
+ * The one way to put an image on this site. Wraps next/image (AVIF/WebP, responsive srcset, blur
+ * placeholder from static imports) and picks `sizes` from the layout so phones never download
+ * desktop-sized files. Everything lazy-loads with async decoding unless `priority` is set, which is
+ * reserved for the single above-the-fold LCP image on a page.
+ *
+ *   layout   where it's used                       sizes
+ *   hero     full-width hero                       100vw
+ *   feature  half-width image beside text          ~45vw on desktop, full width on phones
+ *   grid     gallery tiles (3/2/1 columns)         ~368px desktop, 48vw tablet, 100vw phone
+ *   card     blog cards (3/2/1 columns)            same as grid
+ *   inline   blog post hero / in-article image     up to 1040px
+ *   lightbox opened photo in the viewer            up to 1200px
+ *   fixed    logos and icons                       exact pixel width
+ */
+export type ImageLayout = "hero" | "feature" | "grid" | "card" | "inline" | "lightbox" | "fixed";
+
+const SIZES: Record<Exclude<ImageLayout, "fixed">, string> = {
+  hero: "100vw",
+  feature: "(min-width: 1152px) 520px, (min-width: 768px) 45vw, 100vw",
+  grid: "(min-width: 1152px) 368px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw",
+  card: "(min-width: 1152px) 368px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw",
+  inline: "(min-width: 1088px) 1040px, calc(100vw - 2rem)",
+  lightbox: "(min-width: 1200px) 1200px, 96vw",
+};
+
+type Props = Omit<ImageProps, "sizes" | "priority" | "loading" | "fetchPriority" | "preload"> & {
+  alt: string; // required: "" only for purely decorative images next to text that says the same thing
+  layout: ImageLayout;
+  /** Only for the one above-the-fold LCP image on a page. */
+  priority?: boolean;
+  /** layout="fixed": the width it is displayed at, in CSS px (picks the right srcset entry). */
+  displayWidth?: number;
+};
+
+export function SiteImage({ layout, priority = false, displayWidth, width, quality, placeholder, ...rest }: Props) {
+  const sizes = layout === "fixed" ? `${displayWidth ?? (typeof width === "number" ? width : 64)}px` : SIZES[layout];
+  const isStatic = typeof rest.src === "object";
+  return (
+    <Image
+      {...rest}
+      width={width}
+      sizes={sizes}
+      quality={quality ?? (layout === "hero" || layout === "grid" || layout === "card" ? 60 : 75)}
+      placeholder={placeholder ?? (isStatic && layout !== "fixed" ? "blur" : "empty")}
+      decoding="async"
+      {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : { loading: "lazy" as const })}
+    />
+  );
+}

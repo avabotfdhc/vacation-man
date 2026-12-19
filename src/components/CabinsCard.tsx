@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 import { cabins } from "@/config/site";
 import { renderings } from "@/content/photos";
 
@@ -43,15 +43,7 @@ export function CabinsCard({ headingLevel = 3, priority = false }: { headingLeve
           </div>
         </div>
         <figure className="relative min-h-64 bg-lake-pale">
-          <Image
-            src={img.src}
-            alt={img.alt}
-            fill
-            sizes="(min-width: 1152px) 520px, (min-width: 768px) 45vw, 100vw"
-            placeholder="blur"
-            {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
-            className="object-cover"
-          />
+          <SiteImage src={img.src} alt={img.alt} fill layout="feature" priority={priority} className="object-cover" />
           <figcaption className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-ink">
             Rendering
           </figcaption>

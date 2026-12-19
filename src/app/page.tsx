@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 import Link from "next/link";
 import { cabins, site } from "@/config/site";
 import { CabinsCard } from "@/components/CabinsCard";
@@ -30,17 +30,7 @@ export default function Home() {
       {/* Hero: full-width Lake Michigan photo, navy scrim for legibility, headline and CTAs. */}
       <section className="hero-immersive pb-16 pt-32 sm:pb-20 sm:pt-36">
         {heroPhoto && (
-          <Image
-            src={heroPhoto.src}
-            alt={heroPhoto.alt}
-            fill
-            sizes="100vw"
-            placeholder="blur"
-            loading="eager"
-            fetchPriority="high"
-            quality={60}
-            className="hero-media object-cover"
-          />
+          <SiteImage src={heroPhoto.src} alt={heroPhoto.alt} fill layout="hero" priority className="hero-media object-cover" />
         )}
         <div className="relative z-[2] mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">

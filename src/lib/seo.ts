@@ -15,7 +15,7 @@ export function pageMeta(opts: {
   const url = absolute(opts.path);
   const fullTitle = opts.absoluteTitle ? opts.title : `${opts.title} | ${site.name}`;
   // Page-level openGraph replaces the root one, so the share image has to be repeated here.
-  const image = opts.image ?? { url: absolute("/opengraph-image"), width: 1200, height: 630, alt: `${site.legalName}: ${site.tagline}` };
+  const image = opts.image ?? { url: absolute("/opengraph-image.jpg"), width: 1200, height: 630, alt: `${site.legalName}: ${site.tagline}` };
   return {
     title: opts.absoluteTitle ? { absolute: opts.title } : opts.title,
     description: opts.description,

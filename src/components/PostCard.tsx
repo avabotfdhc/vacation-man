@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 import Link from "next/link";
 import { photoById } from "@/content/photos";
 import type { Post } from "@/content/types";
@@ -20,14 +20,12 @@ export function PostCard({
     <article className="card group flex h-full flex-col overflow-hidden">
       {photo && (
         <div className="relative aspect-[16/10] overflow-hidden bg-lake-pale">
-          <Image
+          <SiteImage
             src={photo.src}
             alt={photo.alt}
             fill
-            sizes="(min-width: 1152px) 368px, (min-width: 768px) 31vw, 100vw"
-            placeholder="blur"
-            quality={60}
-            {...(eager ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
+            layout="card"
+            priority={eager}
             className="object-cover transition duration-500 group-hover:scale-[1.03]"
           />
         </div>

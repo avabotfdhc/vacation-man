@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 
 /**
  * Vacation Man brand mark: the polar-bear badge (key, bucket hat, hibiscus shirt, lake sunset),
@@ -28,13 +28,14 @@ export function LogoBadge({
   className?: string;
 }) {
   const img = (
-    <Image
+    <SiteImage
+      layout={fluid ? "feature" : "fixed"}
+      displayWidth={size}
+      priority={priority}
       src="/brand/logo-badge.png"
       alt={alt}
       width={512}
       height={512}
-      {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
-      sizes={fluid ? "(min-width: 768px) 360px, (min-width: 640px) 256px, 216px" : `${size}px`}
       className={`object-contain ${fluid ? "block h-auto w-full" : ""} ${withSurface ? "rounded-full" : ""} ${className}`}
       style={fluid ? undefined : { width: size, height: size }}
     />

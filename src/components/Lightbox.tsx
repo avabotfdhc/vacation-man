@@ -1,6 +1,7 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type LightboxItem = {
@@ -58,7 +59,7 @@ export function Lightbox({ items }: { items: LightboxItem[] }) {
       {cur && (
         <figure className="flex flex-col">
           <div className="relative h-[min(75svh,800px)] w-full">
-            <Image src={cur.src} alt={cur.alt} fill sizes="(min-width: 1200px) 1200px, 96vw" className="object-contain" />
+            <SiteImage src={cur.src} alt={cur.alt} fill layout="lightbox" placeholder="empty" className="object-contain" />
           </div>
           <figcaption className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm">
             <span>
