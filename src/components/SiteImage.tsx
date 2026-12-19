@@ -19,9 +19,9 @@ export type ImageLayout = "hero" | "feature" | "grid" | "card" | "inline" | "lig
 
 const SIZES: Record<Exclude<ImageLayout, "fixed">, string> = {
   hero: "100vw",
-  feature: "(min-width: 1152px) 520px, (min-width: 768px) 45vw, 100vw",
-  grid: "(min-width: 1152px) 368px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw",
-  card: "(min-width: 1152px) 368px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw",
+  feature: "(min-width: 1152px) 520px, (min-width: 768px) 45vw, calc(100vw - 2rem)",
+  grid: "(min-width: 1152px) 368px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, calc(100vw - 2rem)",
+  card: "(min-width: 1152px) 368px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, calc(100vw - 2rem)",
   inline: "(min-width: 1088px) 976px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)",
   lightbox: "(min-width: 1200px) 1200px, 96vw",
 };
