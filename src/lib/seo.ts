@@ -221,11 +221,11 @@ export function imageObjectNode(p: Photo) {
     height: p.src.height,
     caption: p.caption,
     description: p.alt,
-    creator: p.rendering ? { "@id": cabinsId } : { "@type": "Person", name: p.credit.name, url: p.credit.url },
+    creator: p.rendering ? { "@id": cabinsId } : { "@type": "Person", name: p.credit.name },
     creditText: p.rendering ? "Rendering: Cabins on the Green" : `Photo: ${p.credit.name} on ${p.source.name}`,
     copyrightNotice: p.rendering ? site.legalName : p.credit.name,
     license: p.license.url,
-    acquireLicensePage: p.source.url,
+    acquireLicensePage: p.license.url,
     contentLocation: { "@type": "Place", name: p.place, address: { "@type": "PostalAddress", addressRegion: "MI", addressCountry: "US" } },
     ...(p.rendering ? { genre: "Architectural rendering" } : { genre: "Landscape photograph" }),
   };

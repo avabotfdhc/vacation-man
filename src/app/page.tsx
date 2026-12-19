@@ -55,11 +55,7 @@ export default function Home() {
         </div>
         {heroPhoto && (
           <p className="absolute bottom-2 left-4 right-4 z-[2] text-right text-[0.7rem] leading-snug text-white/80 sm:left-auto">
-            {heroPhoto.caption}. Photo:{" "}
-            <a href={heroPhoto.credit.url} className="underline">
-              {heroPhoto.credit.name}
-            </a>{" "}
-            / Unsplash
+            {heroPhoto.caption}. Photo: {heroPhoto.credit.name} / {heroPhoto.source.name}
           </p>
         )}
       </section>

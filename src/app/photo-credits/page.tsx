@@ -21,7 +21,8 @@ export default function PhotoCredits() {
         intro={
           <p>
             Thank you to the photographers whose work shows off Michigan on this site. Landscape photos are used under the
-            license listed. Cabin images are architectural renderings, not photos.
+            Unsplash License, which allows free use without attribution; we credit the photographers anyway. Cabin images
+            are architectural renderings, not photos.
           </p>
         }
       />
@@ -35,19 +36,7 @@ export default function PhotoCredits() {
                   <>Architectural rendering for {p.place}. Owned by Vacation Man LLC.</>
                 ) : (
                   <>
-                    Location: {p.place}. Photo by{" "}
-                    <a href={p.credit.url} className="link-rule">
-                      {p.credit.name}
-                    </a>{" "}
-                    on{" "}
-                    <a href={p.source.url} className="link-rule">
-                      {p.source.name}
-                    </a>
-                    . License:{" "}
-                    <a href={p.license.url} className="link-rule">
-                      {p.license.name}
-                    </a>
-                    .
+                    Location: {p.place}. Photo by {p.credit.name} on {p.source.name}. License: {p.license.name}.
                   </>
                 )}
               </p>

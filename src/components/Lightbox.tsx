@@ -71,14 +71,7 @@ export function Lightbox({ items }: { items: LightboxItem[] }) {
                   "Architectural rendering"
                 ) : (
                   <>
-                    Photo:{" "}
-                    <a href={cur.credit.url} className="underline">
-                      {cur.credit.name}
-                    </a>{" "}
-                    /{" "}
-                    <a href={cur.source.url} className="underline">
-                      {cur.source.name}
-                    </a>
+                    Photo: {cur.credit.name} / {cur.source.name}
                   </>
                 )}
               </span>

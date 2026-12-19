@@ -8,8 +8,8 @@
 // (1200x630, < 300 KB) are generated in public/og/ for every landscape photo.
 // Check (fails the build): any image over 500 KB, any photo not registered in src/content/photos.ts
 // with alt text and credit/source/license, OG images that are not 1200x630 or are over 300 KB, raw
-// <img> tags or direct next/image imports outside the shared <SiteImage> wrapper, and <SiteImage>
-// without an alt prop.
+// <img> tags or direct next/image imports outside the shared <SiteImage> wrapper, <SiteImage>
+// without an alt prop, and photo captions/credits that link to other sites.
 import { readdir, readFile, stat, writeFile, mkdir } from "node:fs/promises";
 import { join, extname, basename, relative } from "node:path";
 import sharp from "sharp";
@@ -126,6 +126,11 @@ for (const f of (await walk(join(ROOT, "src"))).filter((p) => p.endsWith(".tsx")
   if (!r.endsWith("components/SiteImage.tsx") && /from "next\/image"/.test(src) && !/import type/.test(src.match(/.*from "next\/image".*/)?.[0] ?? ""))
     errors.push(`${r}: imports next/image directly; use <SiteImage>`);
   for (const m of src.matchAll(/<SiteImage\b([\s\S]*?)\/>/g)) if (!/\balt=/.test(m[1])) errors.push(`${r}: <SiteImage> without alt`);
+  // Photo credits are plain text: no links out of image captions or the credits page.
+  for (const m of src.matchAll(/<figcaption\b[\s\S]*?<\/figcaption>/g))
+    if (/<a\s[^>]*href=\{?["'`]?(https?:|\{(?:cur|hero|heroPhoto|p|photo|img)\.)/.test(m[0]) || /href=\{[^}]*\.(credit|source|license)\.url\}/.test(m[0]))
+      errors.push(`${r}: photo caption links to another site; keep credits as plain text`);
+  if (/href=\{[^}]*\.(credit|source)\.url\}/.test(src)) errors.push(`${r}: links to a photographer/source URL; keep credits as plain text`);
 }
 
 if (errors.length) {

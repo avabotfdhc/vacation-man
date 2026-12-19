@@ -69,14 +69,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                 <SiteImage src={hero.src} alt={hero.alt} fill layout="inline" priority className="object-cover" />
               </div>
               <figcaption className="mt-2 text-sm text-ink-soft">
-                {hero.caption}. Photo:{" "}
-                <a href={hero.credit.url} className="underline underline-offset-2">
-                  {hero.credit.name}
-                </a>{" "}
-                /{" "}
-                <a href={hero.source.url} className="underline underline-offset-2">
-                  {hero.source.name}
-                </a>
+                {hero.caption}. Photo: {hero.credit.name} / {hero.source.name}
               </figcaption>
             </figure>
           )}
