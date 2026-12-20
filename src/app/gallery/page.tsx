@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { Lightbox } from "@/components/Lightbox";
+import { WaitlistBox } from "@/components/WaitlistBox";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHead } from "@/components/PageHead";
 import { allPhotos, type Photo, type PhotoCategory } from "@/content/photos";
@@ -62,7 +63,10 @@ export default function Gallery() {
             </div>
           </section>
         ))}
-        <p className="mt-14 text-sm text-ink-soft">
+        <div className="mt-14">
+          <WaitlistBox id="gallery-waitlist" location="gallery" />
+        </div>
+        <p className="mt-10 text-sm text-ink-soft">
           Photographers, sources and licenses are listed on our{" "}
           <Link href="/photo-credits" prefetch={false} className="link-rule">
             photo credits

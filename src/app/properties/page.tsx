@@ -54,7 +54,7 @@ export default function Properties() {
             first.
           </p>
           <div className="mt-6 max-w-2xl">
-            <WaitlistForm id="props-waitlist" />
+            <WaitlistForm id="props-waitlist" location="properties" />
           </div>
         </section>
       </div>

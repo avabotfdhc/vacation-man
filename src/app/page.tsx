@@ -41,7 +41,8 @@ export default function Home() {
               <a href={cabins.url} className="font-semibold text-gold underline decoration-gold/70 underline-offset-4">
                 {cabins.name}
               </a>
-              , opens in {site.openingYear} in Lake, Michigan, right in the middle of it all.
+              , opens in {site.openingYear} in Lake, Michigan, right in the middle of it all. Join the waitlist for first
+              pick of {site.openingYear} dates, before they open to the public.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#waitlist" className="btn btn-gold">
@@ -142,14 +143,14 @@ export default function Home() {
           <div>
             <p className="eyebrow text-lake">Opening {site.openingYear}</p>
             <h2 id="waitlist-h" className="mt-2">
-              Be first in line for {site.openingYear}
+              Get first pick of {site.openingYear} dates
             </h2>
             <p className="mt-3 text-ink-soft">
-              The cabins are being built now. Join the waitlist and we&apos;ll email you when the Airbnb listings go live,
-              plus news about new Vacation Man rentals.
+              The cabins are being built now. Waitlist members can book before the public: we&apos;ll email you first when
+              the Airbnb listings go live.
             </p>
           </div>
-          <WaitlistForm />
+          <WaitlistForm location="home-section" />
         </div>
       </section>
 

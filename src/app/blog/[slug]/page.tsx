@@ -6,7 +6,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { PostCard } from "@/components/PostCard";
 import { RichText } from "@/components/RichText";
-import { cabins } from "@/config/site";
+import { WaitlistBox } from "@/components/WaitlistBox";
 import { photoById } from "@/content/photos";
 import { postBySlug, posts, wordCount } from "@/content/posts";
 import { absolute, blogPostingNode, imageObjectNode, pageGraph, pageMeta, photoId } from "@/lib/seo";
@@ -102,21 +102,9 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
             </section>
           ))}
 
-          <aside className="mt-12 rounded-3xl bg-lake-pale p-7">
-            <p className="eyebrow text-lake">Your home base, opening 2027</p>
-            <p className="mt-2 text-xl text-ink">
-              {cabins.name} puts you on M-115 in Lake, Michigan, with golf outside the door and the rest of the state within a
-              day&apos;s drive.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/#waitlist" prefetch={false} className="btn btn-gold">
-                Join the 2027 waitlist
-              </Link>
-              <a href={cabins.url} className="btn btn-ghost">
-                See Cabins on the Green
-              </a>
-            </div>
-          </aside>
+          <div className="mt-12">
+            <WaitlistBox id={`post-waitlist`} location={`blog-${post.slug}`} />
+          </div>
 
           <section className="mt-12" aria-labelledby="faq">
             <h2 id="faq" className="text-[1.75rem]">

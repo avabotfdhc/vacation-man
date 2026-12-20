@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { StickyCta } from "@/components/StickyCta";
 import "./globals.css";
 import { site } from "@/config/site";
 import { Header } from "@/components/Header";
@@ -39,12 +41,12 @@ export const metadata: Metadata = {
     : {}),
 };
 
-export const viewport: Viewport = { themeColor: "#0a6c91", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0a6c91", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={fraunces.variable}>
-      <body className="flex min-h-dvh flex-col">
+      <body className="flex min-h-dvh flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-night"
@@ -53,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <div className="opening-banner flex items-center justify-center px-4 text-center">
           <a href="/#waitlist" className="truncate underline underline-offset-2">
-            Opening 2027: Cabins on the Green in Lake, MI — join the waitlist
+            Opening 2027: waitlist members get first pick of Cabins on the Green dates
           </a>
         </div>
         <Header />
@@ -61,7 +63,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        <StickyCta />
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

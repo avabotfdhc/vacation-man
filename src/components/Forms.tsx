@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 type Status = { state: "idle" | "sending" | "done" | "error"; msg?: string };
 
@@ -32,53 +33,79 @@ function Result({ s }: { s: Status }) {
   return null;
 }
 
-export function WaitlistForm({ id = "waitlist" }: { id?: string }) {
+/**
+ * Opening-2027 waitlist: email (required) + first name (optional). On success the message takes the
+ * form's place inside the same box, so nothing below moves. `location` labels the signup in
+ * analytics (home-section, sticky, blog-<slug>, gallery, properties).
+ */
+export function WaitlistForm({ id = "waitlist", location = "home-section", compact = false }: { id?: string; location?: string; compact?: boolean }) {
   const [s, set] = useState<Status>({ state: "idle" });
-  if (s.state === "done")
-    return (
-      <p role="status" className="card !border-lake-light/40 bg-lake-pale p-5 text-ink">
-        You&apos;re on the list. We&apos;ll email you when 2027 dates open. Thank you!
-      </p>
-    );
+  const done = s.state === "done";
   return (
-    <form
-      className="relative grid gap-4 sm:grid-cols-2"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        set({ state: "sending" });
-        try {
-          await post("/api/waitlist", e.currentTarget);
-          set({ state: "done" });
-        } catch (err) {
-          set({ state: "error", msg: (err as Error).message });
-        }
-      }}
-    >
-      <Honeypot />
-      <div>
-        <label htmlFor={`${id}-name`} className={label}>First name</label>
-        <input id={`${id}-name`} name="name" autoComplete="given-name" className={input} maxLength={120} />
-      </div>
-      <div>
-        <label htmlFor={`${id}-email`} className={label}>Email <span className="text-flag">*</span></label>
-        <input id={`${id}-email`} name="email" type="email" required autoComplete="email" className={input} maxLength={200} />
-      </div>
-      <div className="sm:col-span-2">
-        <label htmlFor={`${id}-interest`} className={label}>I&apos;m interested in</label>
-        <select id={`${id}-interest`} name="interest" className={input} defaultValue="both">
-          <option value="cabins-on-the-green">Cabins on the Green (opening 2027)</option>
-          <option value="future-properties">Future Northern Michigan rentals</option>
-          <option value="both">Both</option>
-        </select>
-      </div>
-      <div className="sm:col-span-2">
-        <button type="submit" className="btn btn-gold w-full sm:w-auto" disabled={s.state === "sending"}>
-          {s.state === "sending" ? "Joining…" : "Join the waitlist"}
-        </button>
-        <p className="mt-2 text-xs text-ink-soft">One or two emails before opening. No spam, unsubscribe any time.</p>
-        <Result s={s} />
-      </div>
-    </form>
+    <div className="relative" data-waitlist="">
+      <form
+        className={`relative grid gap-3 ${compact ? "" : "sm:grid-cols-2"} ${done ? "invisible" : ""}`}
+        aria-hidden={done || undefined}
+        onSubmit={async (e) => {
+          e.preventDefault();
+          set({ state: "sending" });
+          try {
+            await post("/api/waitlist", e.currentTarget);
+            set({ state: "done" });
+            trackEvent("generate_lead", { form: "waitlist", location });
+          } catch (err) {
+            set({ state: "error", msg: (err as Error).message });
+          }
+        }}
+      >
+        <Honeypot />
+        <div>
+          <label htmlFor={`${id}-email`} className={label}>
+            Email <span className="text-flag">*</span>
+          </label>
+          <input
+            id={`${id}-email`}
+            name="email"
+            type="email"
+            required
+            inputMode="email"
+            autoComplete="email"
+            className={`${input} min-h-12`}
+            maxLength={200}
+            aria-invalid={s.state === "error" || undefined}
+            aria-describedby={s.state === "error" ? `${id}-err` : undefined}
+          />
+        </div>
+        <div>
+          <label htmlFor={`${id}-name`} className={label}>
+            First name <span className="font-normal text-ink-soft">(optional)</span>
+          </label>
+          <input id={`${id}-name`} name="name" autoComplete="given-name" className={`${input} min-h-12`} maxLength={120} />
+        </div>
+        <div className={compact ? "" : "sm:col-span-2"}>
+          <button type="submit" className="btn btn-gold min-h-12 w-full text-base sm:w-auto" disabled={s.state === "sending"}>
+            {s.state === "sending" ? "Joining…" : "Get first pick of 2027 dates"}
+          </button>
+          <p className="mt-2 min-h-5 text-xs text-ink-soft">
+            {s.state === "error" ? (
+              <span id={`${id}-err`} role="alert" className="text-flag">
+                {s.msg}
+              </span>
+            ) : (
+              "One or two emails before opening. No spam, unsubscribe any time."
+            )}
+          </p>
+        </div>
+      </form>
+      {done && (
+        <div role="status" className="absolute inset-0 flex items-center rounded-2xl bg-lake-pale p-5 text-ink ring-1 ring-lake-light/50">
+          <p>
+            <strong className="block text-lg">You&apos;re on the list!</strong>
+            You&apos;ll get first pick of 2027 dates before they open to the public.
+          </p>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -100,6 +127,7 @@ export function ContactForm() {
         try {
           await post("/api/contact", e.currentTarget);
           set({ state: "done" });
+          trackEvent("contact_submit", { form: "contact", location: "contact" });
         } catch (err) {
           set({ state: "error", msg: (err as Error).message });
         }

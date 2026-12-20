@@ -6,7 +6,7 @@ import { pageGraph, pageMeta } from "@/lib/seo";
 const PAGE = {
   title: "Privacy Policy",
   description:
-    "How Vacation Man LLC handles what you send through thevacationman.com: waitlist and contact form details, cookie-free analytics, and how to have it removed.",
+    "How Vacation Man LLC handles what you send through thevacationman.com: waitlist and contact form details, analytics, and how to have your data removed.",
   path: "/privacy",
 };
 export const metadata = pageMeta(PAGE);
@@ -26,6 +26,11 @@ export default function Privacy() {
           message) so we can reply. We don&apos;t sell or share it.
         </p>
         <p>We use Vercel Web Analytics, which counts visits without cookies and without identifying you.</p>
+        <p>
+          We may also use Google Analytics 4 to see which pages and sign-up forms are useful. It is set up without
+          advertising features, Google signals or ad personalization, it loads only after you start using the page, and it
+          uses cookies, which you can block in your browser settings.
+        </p>
         <p>
           To have your information removed,{" "}
           {site.email ? (
