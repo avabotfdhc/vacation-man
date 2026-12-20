@@ -15,7 +15,7 @@ export const post: Post = {
     {
       heading: "How far are the falls from Lake, MI?",
       paragraphs: [
-        "We used OpenStreetMap routing to estimate one-way drives from Pleasant Meadows on M-115 in Lake. These are approximate and do not include stops, construction, weather or seasonal road closures, so add some buffer.",
+        "Here are one-way drives from Pleasant Meadows on M-115 in Lake. Drive times are approximate and vary with traffic and season. They do not include stops, construction, weather or seasonal road closures, so add some buffer.",
       ],
       list: [
         "Ocqueoc Falls (Presque Isle County): about 155 miles, roughly 2 hours 50 minutes",
@@ -116,10 +116,6 @@ export const post: Post = {
     {
       name: "Ocqueoc Township: Parks & Recreation",
       url: "https://ocqueoctwpmi.gov/parks-recreation/",
-    },
-    {
-      name: "OpenStreetMap routing (OSRM) drive-time estimates",
-      url: "https://project-osrm.org/",
     },
   ],
   keywords: [

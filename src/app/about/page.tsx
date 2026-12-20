@@ -43,11 +43,11 @@ export default function About() {
           </p>
           <p>After that, we&apos;ll grow carefully with more rentals across Northern Michigan.</p>
           <p>
-            The same team also runs{" "}
+            The cabins at {cabins.name} are supplied by{" "}
             <a href="https://factorydirecthomescenter.com" className="link-rule">
               Factory Direct Homes Center
             </a>
-            , a new manufactured-home dealership in Auburn, Indiana.
+            , our recommended home dealer in Auburn, Indiana.
           </p>
           <h2 className="pt-4 text-ink">Meet the mascot</h2>
           <p>

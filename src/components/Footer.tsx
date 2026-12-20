@@ -105,13 +105,13 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-            <p id="footer-family" className="mt-8 text-sm font-semibold text-gold">
-              Also from our team
+            <p id="footer-partner" className="mt-8 text-sm font-semibold text-gold">
+              Cabins provided by
             </p>
-            <ul className="mt-4 space-y-2.5 text-[0.95rem]" aria-labelledby="footer-family">
+            <ul className="mt-4 space-y-2.5 text-[0.95rem]" aria-labelledby="footer-partner">
               <li>
                 <a href="https://factorydirecthomescenter.com" className={linkCls}>
-                  Factory Direct Homes Center: new manufactured homes in Auburn, Indiana
+                  Factory Direct Homes Center, recommended home dealer: new manufactured &amp; modular homes, Auburn, Indiana
                 </a>
               </li>
             </ul>

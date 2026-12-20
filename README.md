@@ -1,6 +1,6 @@
 # Vacation Man LLC — thevacationman.com
 
-Parent-company site for Vacation Man LLC (Vacation Rentals, Northern Michigan). Next.js 16 App Router + Tailwind v4 on Vercel; Supabase for the waitlist and contact forms. Sister site: cabinsonthegreen.com.
+Parent-company site for Vacation Man LLC (Vacation Rentals, Northern Michigan). Next.js 16 App Router + Tailwind v4 on Vercel; Supabase for the waitlist and contact forms. Property site: cabinsonthegreen.com. Cabins are supplied by Factory Direct Homes Center (recommended home dealer; not affiliated with Vacation Man LLC).
 
 ## Edit content
 | What | File |

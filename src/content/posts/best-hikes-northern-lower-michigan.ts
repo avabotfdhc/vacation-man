@@ -15,7 +15,7 @@ export const post: Post = {
     {
       heading: "A quick note on drive times",
       paragraphs: [
-        "Drive times below start from Pleasant Meadows Family Recreation Center on M-115 in Lake, MI and come from OpenStreetMap routing estimates. Treat them as approximate. Traffic, construction and winter roads can add time.",
+        "Drive times below start from Pleasant Meadows Family Recreation Center on M-115 in Lake, MI and are approximate. Drive times are approximate and vary with traffic and season. Traffic, construction and winter roads can add time.",
       ],
     },
     {
@@ -122,7 +122,6 @@ export const post: Post = {
     { name: "NPS: Sleeping Bear Dunes fees and passes", url: "https://www.nps.gov/slbe/planyourvisit/fees.htm" },
     { name: "Pure Michigan: Jordan Valley Pathway", url: "https://www.michigan.org/property/jordan-valley-pathway" },
     { name: "Michigan DNR: Recreation Passport", url: "https://www.michigan.gov/dnr/buy-and-apply/rec-pp" },
-    { name: "OpenStreetMap routing (OSRM) drive-time estimates", url: "https://project-osrm.org/" },
   ],
   keywords: [
     "best hikes Northern Lower Michigan",

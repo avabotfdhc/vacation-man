@@ -15,7 +15,7 @@ export const post: Post = {
     {
       heading: "How we measured drive times",
       paragraphs: [
-        "All drive times below start from Pleasant Meadows Family Recreation Center on M-115 in Lake, MI and come from OpenStreetMap routing estimates. They are approximate and do not account for traffic, road work or snow, so give yourself a little extra time, especially in winter.",
+        "All drive times below start from Pleasant Meadows Family Recreation Center on M-115 in Lake, MI. Drive times are approximate and vary with traffic and season. They do not account for road work or snow, so give yourself a little extra time, especially in winter.",
       ],
     },
     {
@@ -108,7 +108,6 @@ export const post: Post = {
       url: "https://www.michigan.org/property/south-higgins-lake-state-park",
     },
     { name: "Michigan DNR: Recreation Passport", url: "https://www.michigan.gov/dnr/buy-and-apply/rec-pp" },
-    { name: "OpenStreetMap routing (OSRM) drive-time estimates", url: "https://project-osrm.org/" },
   ],
   keywords: [
     "lakes near Lake MI",

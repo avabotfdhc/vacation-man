@@ -77,7 +77,7 @@ export const post: Post = {
       heading: "A central base in the middle of the Lower Peninsula",
       paragraphs: [
         "One of the easiest ways to see a lot of Michigan is to pick a central home base. That is why we are building [Cabins on the Green](https://cabinsonthegreen.com) at Pleasant Meadows Family Recreation Center in Lake, Michigan, in Clare County. The cabins open in 2027 and will offer 2- and 3-bedroom layouts with two full baths each, plus 9-hole golf, mini golf and disc golf on site. Booking will be through Airbnb, and you can [join the waitlist](/#waitlist) to hear when dates open.",
-        "Here are approximate drive times from the cabins, based on OpenStreetMap routing estimates. Traffic, construction and stops will add time.",
+        "Here are approximate drive times from the cabins. Drive times are approximate and vary with traffic and season. Traffic, construction and stops will add time.",
       ],
       list: [
         "Ludington on Lake Michigan: about 80 miles, roughly 2 hours",
@@ -106,7 +106,7 @@ export const post: Post = {
     },
     {
       q: "How far is Cabins on the Green from Traverse City and the Mackinac Bridge?",
-      a: "Based on OpenStreetMap routing estimates, Traverse City is about 85 miles away, or roughly 2 hours, and Mackinaw City at the Mackinac Bridge is about 155 miles away, or roughly 2 hours 40 minutes. Actual times depend on traffic and stops.",
+      a: "Traverse City is about 85 miles away, or roughly 2 hours, and Mackinaw City at the Mackinac Bridge is about 155 miles away, or roughly 2 hours 40 minutes. Actual times depend on traffic and stops.",
     },
     {
       q: "Can I book Cabins on the Green now?",
@@ -134,7 +134,6 @@ export const post: Post = {
     { name: "NOAA Regional Climate Centers ACIS: 1991 to 2020 climate normals", url: "https://www.rcc-acis.org/" },
     { name: "National Weather Service Gaylord: Climate data (NOWData)", url: "https://www.weather.gov/wrh/climate?wfo=apx" },
     { name: "U.S. Naval Observatory: Sun and Moon Data for One Day", url: "https://aa.usno.navy.mil/data/RS_OneDay" },
-    { name: "OpenStreetMap routing (OSRM) drive-time estimates", url: "https://project-osrm.org/" },
   ],
   keywords: [
     "Michigan summer vacation",

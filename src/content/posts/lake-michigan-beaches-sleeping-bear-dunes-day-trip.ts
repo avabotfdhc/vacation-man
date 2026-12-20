@@ -16,7 +16,7 @@ export const post: Post = {
       heading: "Getting there from Lake, MI",
       paragraphs: [
         "The National Park Service's own directions mention M-115, which runs right past Pleasant Meadows in Lake. From the south, the NPS suggests taking M-115 to Frankfort and then following M-22 north into the park, or heading to Traverse City and taking M-72 west to Empire.",
-        "Based on OpenStreetMap routing, here are approximate one-way drives from Pleasant Meadows. Real times vary with traffic, weather and stops.",
+        "Here are approximate one-way drives from Pleasant Meadows. Drive times are approximate and vary with traffic and season.",
       ],
       list: [
         "Point Betsie Lighthouse, north of Frankfort: about 92 miles, roughly 2 hours 15 minutes",
@@ -89,7 +89,7 @@ export const post: Post = {
   faqs: [
     {
       q: "How long is the drive from Lake, MI to Sleeping Bear Dunes?",
-      a: "The Philip A. Hart Visitor Center in Empire is about 98 miles away, roughly 2 hours 20 minutes each way by car, based on OpenStreetMap routing estimates.",
+      a: "The Philip A. Hart Visitor Center in Empire is about 98 miles away, roughly 2 hours 20 minutes each way by car. Drive times are approximate and vary with traffic and season.",
     },
     {
       q: "How much does it cost to enter Sleeping Bear Dunes?",
@@ -148,10 +148,6 @@ export const post: Post = {
     {
       name: "Point Betsie Lighthouse (official site)",
       url: "https://pointbetsie.org/",
-    },
-    {
-      name: "OpenStreetMap routing (OSRM) drive-time estimates",
-      url: "https://project-osrm.org/",
     },
   ],
   keywords: [
