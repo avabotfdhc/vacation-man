@@ -49,7 +49,7 @@ export function StickyCta() {
         style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
         aria-hidden={hidden || undefined}
       >
-        <button type="button" onClick={() => setOpen(true)} className="btn btn-gold min-h-12 w-full text-base" tabIndex={hidden ? -1 : 0}>
+        <button type="button" onClick={() => setOpen(true)} className="btn btn-gold min-h-12 w-full !px-3 text-[0.9rem] whitespace-nowrap" tabIndex={hidden ? -1 : 0}>
           Join the waitlist: first pick of 2027 dates
         </button>
       </div>
