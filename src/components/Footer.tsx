@@ -74,11 +74,6 @@ export function Footer() {
                   About
                 </Link>
               </li>
-              <li>
-                <Link href="/list-your-property" className={linkCls}>
-                  List your property with us
-                </Link>
-              </li>
             </ul>
           </nav>
 
@@ -108,6 +103,16 @@ export function Footer() {
                 <Link href="/privacy" className={linkCls}>
                   Privacy
                 </Link>
+              </li>
+            </ul>
+            <p id="footer-family" className="mt-8 text-sm font-semibold text-gold">
+              Also from our team
+            </p>
+            <ul className="mt-4 space-y-2.5 text-[0.95rem]" aria-labelledby="footer-family">
+              <li>
+                <a href="https://factorydirecthomescenter.com" className={linkCls}>
+                  Factory Direct Homes Center: new manufactured homes in Auburn, Indiana
+                </a>
               </li>
             </ul>
           </nav>

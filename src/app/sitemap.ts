@@ -8,7 +8,6 @@ const pages: [string, number][] = [
   ["/gallery", 0.7],
   ["/blog", 0.8],
   ["/about", 0.7],
-  ["/list-your-property", 0.7],
   ["/contact", 0.6],
   ["/photo-credits", 0.3],
   ["/privacy", 0.2],

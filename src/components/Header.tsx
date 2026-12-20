@@ -9,7 +9,6 @@ const nav = [
   { href: "/gallery", label: "Gallery" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
-  { href: "/list-your-property", label: "List with us" },
   { href: "/contact", label: "Contact" },
 ];
 

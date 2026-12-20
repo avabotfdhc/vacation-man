@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { cabins, site } from "@/config/site";
 import { JsonLd } from "@/components/JsonLd";
 import { LogoBadge } from "@/components/Logo";
@@ -42,13 +41,13 @@ export default function About() {
             Our first property, {cabins.name}, is being built at {cabins.venue} and opens in {cabins.opening}: 2- and
             3-bedroom cabins, each with two full baths, steps from 9-hole golf, two mini-golf courses and disc golf.
           </p>
+          <p>After that, we&apos;ll grow carefully with more rentals across Northern Michigan.</p>
           <p>
-            After that, we&apos;ll grow carefully with more rentals across Northern Michigan. If you own a cabin or lake home
-            and want help renting it,{" "}
-            <Link href="/list-your-property" prefetch={false} className="link-rule">
-              we&apos;d like to hear from you
-            </Link>
-            .
+            The same team also runs{" "}
+            <a href="https://factorydirecthomescenter.com" className="link-rule">
+              Factory Direct Homes Center
+            </a>
+            , a new manufactured-home dealership in Auburn, Indiana.
           </p>
           <h2 className="pt-4 text-ink">Meet the mascot</h2>
           <p>

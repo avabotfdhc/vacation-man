@@ -26,6 +26,6 @@ export async function POST(req: Request) {
     { email, name: name || null, interest, source_path: String(body.path ?? "").slice(0, 300) || null },
     { duplicateOk: true }
   );
-  if (!ok) return NextResponse.json({ error: "Sorry, that didn't go through. Please email us instead." }, { status: 502 });
+  if (!ok) return NextResponse.json({ error: "Sorry, that didn't go through. Please try again in a moment." }, { status: 502 });
   return NextResponse.json({ ok: true });
 }

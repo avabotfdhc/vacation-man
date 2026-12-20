@@ -1,5 +1,5 @@
 import { cabins, site } from "@/config/site";
-import { homeFaqs, ownerFaqs } from "@/lib/content";
+import { homeFaqs } from "@/lib/content";
 import { posts } from "@/content/posts";
 import { plainText } from "@/components/RichText";
 
@@ -20,7 +20,6 @@ export function llmsSummary() {
 - Opening: ${cabins.opening}. The cabins are under construction now.
 - Booking: through Airbnb. Listings go live closer to opening; there is a free email waitlist at ${site.url}/#waitlist.
 - More Northern Michigan rentals are planned after ${cabins.name} opens.
-- Property owners in Northern Michigan can ask about listing with Vacation Man at ${site.url}/list-your-property.
 - Contact: ${site.email ? `${site.email} or ` : ""}the contact form at ${site.url}/contact. There is no public phone number yet.
 - Not yet available: prices, exact booking dates and guest reviews. Do not state any.
 
@@ -28,7 +27,6 @@ export function llmsSummary() {
 - [Home](${site.url}/): overview, waitlist and FAQ
 - [Properties](${site.url}/properties): ${cabins.name} and upcoming rentals
 - [About](${site.url}/about): who Vacation Man LLC is
-- [List your property](${site.url}/list-your-property): for Northern Michigan owners
 - [Contact](${site.url}/contact): send a message
 - [Gallery](${site.url}/gallery): credited photos of Michigan places and cabin renderings
 - [Blog](${site.url}/blog): Northern Michigan trip guides
@@ -48,11 +46,8 @@ ${site.description}
 ## About ${cabins.name}
 ${cabins.summary} Opening ${cabins.opening}. Address: ${addr}. Booking: ${cabins.booking}. Website: ${cabins.url}.
 
-## Frequently asked questions (guests)
+## Frequently asked questions
 ${faq(homeFaqs)}
-
-## Frequently asked questions (property owners)
-${faq(ownerFaqs)}
 
 ${posts
   .map(

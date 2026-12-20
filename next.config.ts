@@ -19,12 +19,16 @@ const nextConfig: NextConfig = {
   },
   poweredByHeader: false,
   async redirects() {
-    return ALIASES.map((host) => ({
+    return [
+      // The "List with us" page was retired; send old links and bookmarks to Contact.
+      { source: "/list-your-property", destination: "/contact", permanent: true },
+      ...ALIASES.map((host) => ({
       source: "/:path*",
       has: [{ type: "host" as const, value: host }],
       destination: `https://${PRIMARY}/:path*`,
       permanent: true,
-    }));
+    })),
+    ];
   },
   async headers() {
     return [

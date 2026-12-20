@@ -153,19 +153,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6" aria-labelledby="owners">
-        <div className="flex flex-col items-start justify-between gap-6 card !rounded-3xl p-7 sm:p-10 md:flex-row md:items-center">
-          <div>
-            <h2 id="owners">Own a place up north?</h2>
-            <p className="mt-2 max-w-2xl text-ink-soft">
-              We&apos;re talking with Northern Michigan owners who want help renting their cabin or lake home.
-            </p>
-          </div>
-          <Link href="/list-your-property" prefetch={false} className="btn btn-gold shrink-0">
-            List your property with us
-          </Link>
-        </div>
-      </section>
 
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6" aria-labelledby="faq">
         <h2 id="faq">Questions</h2>

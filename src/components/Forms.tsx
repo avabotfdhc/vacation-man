@@ -12,7 +12,7 @@ async function post(url: string, form: HTMLFormElement) {
     body: JSON.stringify({ ...data, path: location.pathname }),
   });
   const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(json.error || "Something went wrong. Please email us instead.");
+  if (!res.ok) throw new Error(json.error || "Something went wrong. Please try again in a moment.");
 }
 
 const input =
@@ -82,9 +82,9 @@ export function WaitlistForm({ id = "waitlist" }: { id?: string }) {
   );
 }
 
-export function ContactForm({ kind = "contact" }: { kind?: "contact" | "list_property" }) {
+export function ContactForm() {
   const [s, set] = useState<Status>({ state: "idle" });
-  const id = kind;
+  const id = "contact";
   if (s.state === "done")
     return (
       <p role="status" className="card !border-lake-light/40 bg-lake-pale p-5 text-ink">
@@ -106,7 +106,6 @@ export function ContactForm({ kind = "contact" }: { kind?: "contact" | "list_pro
       }}
     >
       <Honeypot />
-      <input type="hidden" name="kind" value={kind} />
       <div>
         <label htmlFor={`${id}-name`} className={label}>Name <span className="text-flag">*</span></label>
         <input id={`${id}-name`} name="name" required autoComplete="name" className={input} maxLength={120} />
@@ -119,23 +118,16 @@ export function ContactForm({ kind = "contact" }: { kind?: "contact" | "list_pro
         <label htmlFor={`${id}-phone`} className={label}>Phone (optional)</label>
         <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" className={input} maxLength={40} />
       </div>
-      {kind === "list_property" ? (
-        <div>
-          <label htmlFor={`${id}-loc`} className={label}>Property town or area</label>
-          <input id={`${id}-loc`} name="property_location" className={input} maxLength={200} placeholder="e.g. Houghton Lake" />
-        </div>
-      ) : (
-        <div aria-hidden="true" />
-      )}
+      <div aria-hidden="true" />
       <div className="sm:col-span-2">
         <label htmlFor={`${id}-msg`} className={label}>
-          {kind === "list_property" ? "Tell us about the property (beds, baths, how it's rented now)" : "Message"}
+          Message
         </label>
         <textarea id={`${id}-msg`} name="message" rows={5} className={input} maxLength={4000} />
       </div>
       <div className="sm:col-span-2">
         <button type="submit" className="btn btn-gold w-full sm:w-auto" disabled={s.state === "sending"}>
-          {s.state === "sending" ? "Sending…" : kind === "list_property" ? "Send property details" : "Send message"}
+          {s.state === "sending" ? "Sending…" : "Send message"}
         </button>
         <Result s={s} />
       </div>

@@ -13,7 +13,7 @@ Parent-company site for Vacation Man LLC (Vacation Rentals, Northern Michigan). 
 Placeholder "Bear Cabin" emblem (original SVG). To swap in final art, paste the new SVG into `src/lib/logo-svg.ts`. The SVG at `/brand/logo.svg`, the 512px PNG logo (`/logo-512.png`), the Apple icon and the share images are all generated from it.
 
 ## Forms → Supabase (project bkumzzxgwacrayjynqmv)
-- `/api/waitlist` → `vm_subscribers`; `/api/contact` → `vm_inquiries` (`kind` = `contact` or `list_property`).
+- `/api/waitlist` → `vm_subscribers`; `/api/contact` → `vm_inquiries` (`kind` = `contact`; the old `list_property` rows stay in the table).
 - Tables are INSERT-only for the public key (RLS). Read them in the Supabase dashboard. Schema: `supabase/migrations/0001_vm_init.sql`.
 
 ## Domains

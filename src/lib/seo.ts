@@ -66,7 +66,7 @@ function organizationNode() {
       { "@type": "City", name: "Lake, Michigan" },
       { "@type": "State", name: "Michigan" },
     ],
-    knowsAbout: ["Vacation rentals", "Cabin rentals", "Short-term rental management", "Northern Michigan travel", "Clare County, Michigan"],
+    knowsAbout: ["Vacation rentals", "Cabin rentals", "Northern Michigan travel", "Clare County, Michigan"],
     brand: { "@id": cabinsId },
     subOrganization: { "@id": cabinsId },
     owns: { "@id": cabinsLodgingId },

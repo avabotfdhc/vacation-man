@@ -19,7 +19,7 @@ export default function Contact() {
         eyebrow="Contact"
         title="Contact Vacation Man"
         crumbs={[{ name: "Home", href: "/" }, { name: "Contact" }]}
-        intro={<p>Questions about our rentals, the {site.openingYear} opening or working together? We reply by email.</p>}
+        intro={<p>Questions about our rentals or the {site.openingYear} opening? Send a note and we reply by email.</p>}
       />
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-16 sm:px-6 md:grid-cols-[1fr_1.4fr]">
         <div className="space-y-4 text-ink-soft">
