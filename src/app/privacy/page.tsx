@@ -5,7 +5,8 @@ import { pageGraph, pageMeta } from "@/lib/seo";
 
 const PAGE = {
   title: "Privacy Policy",
-  description: "How Vacation Man LLC handles the information you send through thevacationman.com.",
+  description:
+    "How Vacation Man LLC handles what you send through thevacationman.com: waitlist and contact form details, cookie-free analytics, and how to have it removed.",
   path: "/privacy",
 };
 export const metadata = pageMeta(PAGE);

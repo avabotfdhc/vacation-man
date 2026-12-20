@@ -2,7 +2,7 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "best-hikes-northern-lower-michigan",
-  title: "Best Hikes in Northern Lower Michigan: 6 Trails to Try",
+  title: "Best Hikes in Northern Lower Michigan",
   description:
     "Six great hikes in Northern Lower Michigan, from Sleeping Bear Dunes bluffs to Hartwick Pines and the Manistee River loop, with lengths, fees and drive times.",
   datePublished: "2026-12-19",

@@ -77,8 +77,8 @@ export default function Gallery() {
           src: { src: src.src, width: src.width, height: src.height },
           alt,
           caption,
-          credit,
-          source,
+          credit: { name: credit.name },
+          source: { name: source.name },
           rendering,
         }))}
       />

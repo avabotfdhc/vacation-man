@@ -9,8 +9,8 @@ export type LightboxItem = {
   src: Pick<StaticImageData, "src" | "width" | "height">;
   alt: string;
   caption: string;
-  credit: { name: string; url: string };
-  source: { name: string; url: string };
+  credit: { name: string };
+  source: { name: string };
   rendering?: boolean;
 };
 

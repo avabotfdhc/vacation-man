@@ -53,7 +53,17 @@ function organizationNode() {
     slogan: site.tagline,
     description: site.description,
     url: site.url,
-    logo: { "@type": "ImageObject", "@id": `${site.url}/#logo`, url: absolute("/logo-512.png"), contentUrl: absolute("/logo-512.png"), width: 512, height: 512, caption: site.legalName },
+    logo: {
+      "@type": "ImageObject",
+      "@id": `${site.url}/#logo`,
+      url: absolute("/logo-512.png"),
+      contentUrl: absolute("/logo-512.png"),
+      width: 512,
+      height: 512,
+      caption: site.legalName,
+      creditText: site.legalName,
+      copyrightHolder: { "@id": organizationId },
+    },
     image: { "@id": `${site.url}/#logo` },
     ...(site.email ? { email: site.email } : {}),
     ...(site.phone ? { telephone: site.phone } : {}),
@@ -260,7 +270,15 @@ export function blogPostingNode(post: Post, hero: Photo | undefined, wordCount: 
     inLanguage: "en-US",
     author: { "@id": organizationId },
     publisher: { "@id": organizationId },
-    ...(hero ? { image: { "@id": photoId(hero) } } : {}),
+    // Hero photo plus its 1200x630 crop (Google likes more than one aspect ratio).
+    ...(hero
+      ? {
+          image: [
+            { "@id": photoId(hero) },
+            { "@type": "ImageObject", url: absolute(`/og/${hero.id}.jpg`), width: 1200, height: 630, creditText: `Photo: ${hero.credit.name} / ${hero.source.name}`, license: hero.license.url, acquireLicensePage: hero.license.url },
+          ],
+        }
+      : {}),
     keywords: post.keywords.join(", "),
     wordCount,
     about: { "@type": "Place", name: "Northern Michigan" },
@@ -268,20 +286,28 @@ export function blogPostingNode(post: Post, hero: Photo | undefined, wordCount: 
   };
 }
 
-export function blogNode(posts: Post[]) {
+export function blogNode(posts: (Post & { heroPhotoId?: string })[], heroFor?: (p: Post & { heroPhotoId?: string }) => Photo | undefined) {
   return {
     "@type": "Blog",
     "@id": `${absolute("/blog")}#blog`,
     name: `${site.name} travel blog`,
     url: absolute("/blog"),
     publisher: { "@id": organizationId },
-    blogPost: posts.map((p) => ({
-      "@type": "BlogPosting",
-      "@id": `${absolute(postUrl(p.slug))}#article`,
-      headline: p.title,
-      url: absolute(postUrl(p.slug)),
-      datePublished: p.datePublished,
-      author: { "@id": organizationId },
-    })),
+    blogPost: posts.map((p) => {
+      const hero = heroFor?.(p);
+      return {
+        "@type": "BlogPosting",
+        "@id": `${absolute(postUrl(p.slug))}#article`,
+        headline: p.title,
+        description: p.description,
+        url: absolute(postUrl(p.slug)),
+        mainEntityOfPage: absolute(postUrl(p.slug)),
+        datePublished: p.datePublished,
+        dateModified: p.datePublished,
+        author: { "@id": organizationId },
+        publisher: { "@id": organizationId },
+        ...(hero ? { image: [absolute(hero.src.src), absolute(`/og/${hero.id}.jpg`)] } : {}),
+      };
+    }),
   };
 }

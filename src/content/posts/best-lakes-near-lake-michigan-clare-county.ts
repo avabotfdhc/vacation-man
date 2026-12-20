@@ -2,7 +2,7 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "best-lakes-near-lake-michigan-clare-county",
-  title: "Best Lakes Near Lake, MI and Clare County for Day Trips",
+  title: "Best Lakes Near Lake, MI and Clare County",
   description:
     "Six lakes within about an hour of Lake, Michigan, from Budd Lake in Harrison to Houghton Lake and Higgins Lake, with drive times, park passes and tips.",
   datePublished: "2026-12-19",

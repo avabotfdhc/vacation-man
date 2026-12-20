@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/JsonLd";
 import { PageHead } from "@/components/PageHead";
 import { PostCard } from "@/components/PostCard";
+import { photoById } from "@/content/photos";
 import { posts } from "@/content/posts";
 import { blogNode, pageGraph, pageMeta } from "@/lib/seo";
 
@@ -35,7 +36,7 @@ export default function BlogIndex() {
           ...PAGE,
           type: "CollectionPage",
           crumbs: [{ name: "Home", path: "/" }, { name: "Blog", path: PAGE.path }],
-          extra: [blogNode(posts)],
+          extra: [blogNode(posts, (p) => (p.heroPhotoId ? photoById(p.heroPhotoId) : undefined))],
           mainEntityId: "https://thevacationman.com/blog#blog",
         })}
       />

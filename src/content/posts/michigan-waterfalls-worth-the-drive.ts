@@ -2,7 +2,7 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "michigan-waterfalls-worth-the-drive",
-  title: "Michigan Waterfalls Worth the Drive from Lake, MI",
+  title: "Michigan Waterfalls Worth the Drive",
   description:
     "Plan a Michigan waterfall trip from Lake, MI: Tahquamenon, Ocqueoc, Pictured Rocks and Bond Falls, with honest drive times, pass rules and overnight tips.",
   datePublished: "2026-12-19",

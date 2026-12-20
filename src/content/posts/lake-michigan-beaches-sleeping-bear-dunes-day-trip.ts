@@ -2,7 +2,7 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "lake-michigan-beaches-sleeping-bear-dunes-day-trip",
-  title: "Sleeping Bear Dunes and Lake Michigan Beaches Day Trip",
+  title: "Sleeping Bear Dunes Beach Day Trip",
   description:
     "A day trip from Lake, MI to Sleeping Bear Dunes: the Dune Climb, Pierce Stocking Scenic Drive, Empire Bluff, Glen Haven, quiet beaches and current pass rules.",
   datePublished: "2026-12-19",
